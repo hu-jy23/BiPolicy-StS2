@@ -37,17 +37,17 @@ def make_fig1_bpmon1():
 
     # Phase bands
     bands = [
-        (0, 9452, "#f3f6f8", "Baseline & Boss Quota"),
-        (9452, 10862, "#f8f5ef", "Seg A/B Plateau"),
-        (10862, 15490, "#ebf5f5", "Step C (Breakthrough)"),
-        (15490, max_v, "#fdf3ed", "Step D"),
+        (0, 9452, "#f3f6f8", "Phase 1: Two-Brain Baseline"),
+        (9452, 10862, "#f8f5ef", "80% Plateau"),
+        (10862, 15490, "#ebf5f5", "Phase 2: Breaking the 80% Ceiling"),
+        (15490, max_v, "#fdf3ed", "Phase 3"),
     ]
     svg = [
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
         f'<rect width="{W}" height="{H}" fill="#ffffff" rx="12"/>',
         f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" fill="none" stroke="#dbe2e5" rx="12"/>',
-        f'<text x="{pl}" y="28" font-family="{FONT}" font-size="16" font-weight="750" fill="#1d2d3a">BiPolicy Ironclad A10 — Full BPMON1 (2,000 Fixed Seeds, EMA Greedy) &amp; Online Training Trajectory</text>',
-        f'<text x="{pl}" y="47" font-family="{FONT}" font-size="12" fill="#5d6e7a">{len(snaps)} official 2,000-seed evaluations · {bm["exported_decisions"]/1e9:.2f}B decisions · Peak {best["wr"]:.2f}% (v{best["v"]}) · Latest {latest["wr"]:.2f}% (v{latest["v"]})</text>',
+        f'<text x="{pl}" y="28" font-family="{FONT}" font-size="16" font-weight="750" fill="#1d2d3a">BiPolicy Ironclad A10 — 2,000-Seed Fixed Benchmark (Zero-Search Direct Play)</text>',
+        f'<text x="{pl}" y="47" font-family="{FONT}" font-size="12" fill="#5d6e7a">{len(snaps)} full 2,000-seed tests · {bm["exported_decisions"]/1e9:.2f}B decisions · Peak {best["wr"]:.2f}% ({best["wins"]}/2,000) · Latest {latest["wr"]:.2f}%</text>',
     ]
     for v0, v1, col, lbl in bands:
         x0, x1 = sx(v0), sx(v1)
@@ -67,8 +67,10 @@ def make_fig1_bpmon1():
     for xv in range(0, int(max_v) + 1, 2000):
         xx = sx(xv)
         svg.append(f'<line x1="{xx:.1f}" y1="{pt+ph}" x2="{xx:.1f}" y2="{pt+ph+5}" stroke="#9db0ba"/>')
-        svg.append(f'<text x="{xx:.1f}" y="{pt+ph+20}" text-anchor="middle" font-family="{MONO}" font-size="11" fill="#5d6e7a">v{xv//1000}k</text>')
-    svg.append(f'<text x="{pl+pw/2:.1f}" y="{H-12}" text-anchor="middle" font-family="{FONT}" font-size="12" font-weight="600" fill="#465966">Learner Update Version (0 → {bm["exported_decisions"]/1e9:.2f}B Training Decisions)</text>')
+        dec_b = (xv / max_v) * (bm["exported_decisions"] / 1e9)
+        lbl_x = "0" if xv == 0 else f"{dec_b:.1f}B"
+        svg.append(f'<text x="{xx:.1f}" y="{pt+ph+20}" text-anchor="middle" font-family="{MONO}" font-size="11" fill="#5d6e7a">{lbl_x}</text>')
+    svg.append(f'<text x="{pl+pw/2:.1f}" y="{H-12}" text-anchor="middle" font-family="{FONT}" font-size="12" font-weight="600" fill="#465966">Training Progress (0 → {bm["exported_decisions"]/1e9:.2f} Billion Self-Play Decisions)</text>')
 
     # Phase dividers
     for dv in (10862, 15490):
@@ -105,21 +107,21 @@ def make_fig1_bpmon1():
         svg.append(f'<rect x="{tx-4:.1f}" y="{ty-13:.1f}" width="{len(text)*6.5+10:.0f}" height="18" rx="4" fill="#fff" stroke="{color}" stroke-width="0.9"/>')
         svg.append(f'<text x="{tx+1:.1f}" y="{ty:.1f}" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{color}">{esc(text)}</text>')
 
-    callout(10861, 80.15, "v10861 80.15% (Pre-Step C)", -185, 24, "#5d6e7a")
-    callout(best["v"], best["wr"], f"Peak v{best['v']} {best['wr']:.2f}%", -125, -24, "#b55436")
+    callout(10861, 80.15, "Plateau: 80.15%", -145, 24, "#5d6e7a")
+    callout(best["v"], best["wr"], f"Peak: {best['wr']:.2f}%", -105, -24, "#b55436")
     if latest["v"] != best["v"]:
-        callout(latest["v"], latest["wr"], f"Latest v{latest['v']} {latest['wr']:.2f}%", -135, 30, "#21737a")
+        callout(latest["v"], latest["wr"], f"Latest: {latest['wr']:.2f}%", -115, 30, "#21737a")
 
     # Legend
     ly = pt + ph - 48
     lx = pl + 16
-    svg.append(f'<rect x="{lx}" y="{ly}" width="330" height="40" rx="7" fill="#ffffff" fill-opacity="0.92" stroke="#dbe2e5"/>')
+    svg.append(f'<rect x="{lx}" y="{ly}" width="372" height="40" rx="7" fill="#ffffff" fill-opacity="0.92" stroke="#dbe2e5"/>')
     svg.append(f'<line x1="{lx+12}" y1="{ly+14}" x2="{lx+34}" y2="{ly+14}" stroke="#21737a" stroke-width="2.8"/>')
-    svg.append(f'<text x="{lx+40}" y="{ly+18}" font-family="{FONT}" font-size="11" font-weight="650" fill="#1d2d3a">BPMON1 EMA Greedy (2,000 seeds)</text>')
+    svg.append(f'<text x="{lx+40}" y="{ly+18}" font-family="{FONT}" font-size="11" font-weight="650" fill="#1d2d3a">2,000-Seed Benchmark (Zero Search)</text>')
     svg.append(f'<line x1="{lx+12}" y1="{ly+30}" x2="{lx+34}" y2="{ly+30}" stroke="#c88a2b" stroke-width="1.8" stroke-dasharray="5,3"/>')
-    svg.append(f'<text x="{lx+40}" y="{ly+34}" font-family="{FONT}" font-size="11" fill="#5d6e7a">Act 3 Cond. Clear</text>')
-    svg.append(f'<line x1="{lx+165}" y1="{ly+30}" x2="{lx+187}" y2="{ly+30}" stroke="#8aa8b0" stroke-width="1.8"/>')
-    svg.append(f'<text x="{lx+193}" y="{ly+34}" font-family="{FONT}" font-size="11" fill="#5d6e7a">Online Training WR</text>')
+    svg.append(f'<text x="{lx+40}" y="{ly+34}" font-family="{FONT}" font-size="11" fill="#5d6e7a">Act 3 Survival (given entry)</text>')
+    svg.append(f'<line x1="{lx+205}" y1="{ly+30}" x2="{lx+227}" y2="{ly+30}" stroke="#8aa8b0" stroke-width="1.8"/>')
+    svg.append(f'<text x="{lx+233}" y="{ly+34}" font-family="{FONT}" font-size="11" fill="#5d6e7a">Training WR (w/ explore)</text>')
 
     svg.append("</svg>")
     (ASSETS / "fig1_bpmon1_trajectory.svg").write_text("\n".join(svg), encoding="utf-8")
@@ -138,20 +140,20 @@ def make_fig2_anatomy():
         f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" fill="none" stroke="#dbe2e5" rx="12"/>',
     ]
 
-    # LEFT PANEL: Act 3 Double-Boss Deaths Collapse (v9452 -> latest)
+    # LEFT PANEL: Act 3 Double-Boss Deaths Collapse
     lx0, ly0, lw, lh = 56, 62, 430, 265
-    svg.append(f'<text x="{lx0}" y="28" font-family="{FONT}" font-size="15" font-weight="750" fill="#1d2d3a">A. Act 3 Double-Boss Deaths Collapsed Under Step C</text>')
-    svg.append(f'<text x="{lx0}" y="46" font-family="{FONT}" font-size="11.5" fill="#5d6e7a">Deaths per 2,000 BPMON1 seeds: Boss 1 (46.5 → 16) &amp; Boss 2 (193 → 93)</text>')
+    svg.append(f'<text x="{lx0}" y="28" font-family="{FONT}" font-size="15" font-weight="750" fill="#1d2d3a">A. Act 3 Double-Boss Deaths Dropped by Half</text>')
+    svg.append(f'<text x="{lx0}" y="46" font-family="{FONT}" font-size="11.5" fill="#5d6e7a">Deaths per 2,000 runs: Boss 1 (46 → 16) &amp; Boss 2 (193 → 93)</text>')
 
     min_v, max_v = snaps[0]["v"], snaps[-1]["v"]
     def sx(v): return lx0 + (v - min_v) / max(1, max_v - min_v) * lw
     def sy(d): return ly0 + (1.0 - d / 260.0) * lh
 
-    # Step C shading
+    # Phase 2 shading
     x_c = sx(10862)
     svg.append(f'<rect x="{x_c:.1f}" y="{ly0}" width="{lx0+lw-x_c:.1f}" height="{lh}" fill="#ebf5f5"/>')
     svg.append(f'<line x1="{x_c:.1f}" y1="{ly0}" x2="{x_c:.1f}" y2="{ly0+lh}" stroke="#b55436" stroke-dasharray="4,3"/>')
-    svg.append(f'<text x="{x_c+6:.1f}" y="{ly0+15}" font-family="{FONT}" font-size="10.5" font-weight="700" fill="#b55436">Step C (act3_chain_cut=False + shift)</text>')
+    svg.append(f'<text x="{x_c+6:.1f}" y="{ly0+15}" font-family="{FONT}" font-size="10.5" font-weight="700" fill="#b55436">Chained Act 3 Bosses + Reward Shift</text>')
 
     for yv in (0, 50, 100, 150, 200, 250):
         yy = sy(yv)
@@ -177,16 +179,16 @@ def make_fig2_anatomy():
     svg.append(f'<line x1="{lx0+230}" y1="{H-20}" x2="{lx0+248}" y2="{H-20}" stroke="#c88a2b" stroke-width="1.8" stroke-dasharray="4,3"/>')
     svg.append(f'<text x="{lx0+253}" y="{H-16}" font-family="{FONT}" font-size="11" fill="#1d2d3a">Act 1 Elite (persistent)</text>')
 
-    # RIGHT PANEL: Counterfactual Rerolls (v9732)
+    # RIGHT PANEL: Replaying Lost Fights 8x Each
     rx0, ry0, rw = 540, 62, 410
-    svg.append(f'<text x="{rx0}" y="28" font-family="{FONT}" font-size="15" font-weight="750" fill="#1d2d3a">B. Counterfactual Rerolls of v9732 Losses (8× Seeds)</text>')
-    svg.append(f'<text x="{rx0}" y="46" font-family="{FONT}" font-size="11.5" fill="#5d6e7a">Act 1 losses are ~76% winnable; Act 3 loses -11.9pp in Boss 1</text>')
+    svg.append(f'<text x="{rx0}" y="28" font-family="{FONT}" font-size="15" font-weight="750" fill="#1d2d3a">B. Replaying Lost Fights 8× Each (80% Plateau)</text>')
+    svg.append(f'<text x="{rx0}" y="46" font-family="{FONT}" font-size="11.5" fill="#5d6e7a">Act 1 losses were ~76% winnable; Act 3 lost 11.9% in Boss 1</text>')
 
     bars = [
-        ("Act 1 Boss Losses (64×8)", 76.4, "3.1% doomed", "#267048"),
-        ("Act 1 Elite Losses (37×8)", 76.0, "2.7% doomed (0% sampled)", "#267048"),
-        ("Act 3 B1→B2 Chain (40×8)", 56.9, "12.5% doomed", "#21737a"),
-        ("Act 3 B2 Entry (40×8)", 45.0, "27.5% doomed (-11.9pp)", "#b55436"),
+        ("Act 1 Boss Losses (64 fights × 8)", 76.4, "Only 3.1% unwinnable (0/8)", "#267048"),
+        ("Act 1 Elite Losses (37 fights × 8)", 76.0, "Only 2.7% unwinnable (0/8)", "#267048"),
+        ("Act 3 Boss 1 → Boss 2 Chain (40 × 8)", 56.9, "12.5% unwinnable (0/8)", "#21737a"),
+        ("Act 3 Boss 2 Entry Only (40 × 8)", 45.0, "27.5% unwinnable (-11.9pp)", "#b55436"),
     ]
     for idx, (label, val, note, col) in enumerate(bars):
         by = ry0 + 18 + idx * 64
@@ -207,8 +209,8 @@ def make_fig3_architecture():
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">',
         f'<rect width="{W}" height="{H}" fill="#ffffff" rx="12"/>',
         f'<rect x="0.5" y="0.5" width="{W-1}" height="{H-1}" fill="none" stroke="#dbe2e5" rx="12"/>',
-        f'<text x="32" y="30" font-family="{FONT}" font-size="16" font-weight="750" fill="#1d2d3a">BiPolicy Architecture — Decoupled Combat (C) &amp; Planning (P) Networks</text>',
-        f'<text x="32" y="49" font-family="{FONT}" font-size="12" fill="#5d6e7a">Shared Format-29 Observation · Role-Specific Token Pruning · Independent 6L×256 Entity Transformers · Decoupled Off-Policy PPO</text>',
+        f'<text x="32" y="30" font-family="{FONT}" font-size="16" font-weight="750" fill="#1d2d3a">Two-Brain Architecture — Separate Combat &amp; Deckbuilding Networks</text>',
+        f'<text x="32" y="49" font-family="{FONT}" font-size="12" fill="#5d6e7a">Entity-Level Game State · Two Specialized 6-Layer Transformers · Decoupled Self-Play RL (Zero Tree Search)</text>',
         '<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#4f6673"/></marker></defs>',
     ]
 
@@ -219,57 +221,57 @@ def make_fig3_architecture():
             svg.append(f'<text x="{x+12}" y="{y+40+i*16}" font-family="{FONT}" font-size="11" fill="#465966">{esc(ln)}</text>')
 
     # Env + Obs
-    box(28, 130, 178, 150, "Headless StS2 Host", [
-        "sts2.dll v0.114.0 (.NET 9)",
-        "Format-29 Entity Tokens",
-        "18 TokenKinds (Cards,",
-        "Relics, Enemies, Potions,",
-        "Map, Shop, Events)",
-        "Mode.RUN + Mode.COMBAT",
+    box(28, 130, 178, 150, "StS2 Game State", [
+        "Ironclad Ascension 10",
+        "Entity-level view of:",
+        "• Cards, Enemies, Potions",
+        "• Relics, Map, Shop, Events",
+        "Full Runs + Targeted",
+        "Combat Practice Mode",
     ], "#f2f6f8", "#6d8894")
 
     # Router
-    box(236, 165, 118, 82, "Role Router", [
-        "in_combat == 1",
-        "→ Role.C",
-        "else → Role.P",
+    box(236, 165, 118, 82, "Decision Router", [
+        "In Combat?",
+        "→ Combat Brain",
+        "Else → Deck Brain",
     ], "#fdf6e7", "#c48426", "#8c550d")
 
     # Combat branch (top)
-    box(390, 74, 245, 132, "C · Combat Controller", [
-        "6L × d=256 Entity Transformer",
-        "Hand / Enemies / Powers / Potions",
-        "bind_pool: Draw / Discard / Relics",
-        "HL-Gauss Value V_C + Aux Heads",
-        "Mode.COMBAT (50%): Boss Chain 70%",
-        "Mode.RUN: act3_chain_cut = False",
+    box(390, 74, 245, 132, "Combat Brain (Tactics)", [
+        "6-Layer Transformer (d=256)",
+        "Card play, targeting & potions",
+        "Sees hand, enemies & intents",
+        "Predicts win/survival value",
+        "Trains on Act 3 Boss 1→2",
+        "as one continuous battle",
     ], "#eaf4f4", "#21737a", "#175459")
 
     # Planner branch (bottom)
-    box(390, 228, 245, 140, "P · Out-of-Combat Planner", [
-        "6L × d=256 Entity Transformer",
-        "Offers / Map / Shop / Events",
-        "bind_pool: Owned Relics & Deck",
-        "HL-Gauss Value V_P ([-2.5, 8.0])",
-        "Odds-Space Explore Floor (6%)",
-        "Temp Anneal 1.0 → 0.9 → 0.8",
+    box(390, 228, 245, 140, "Deckbuilding Brain (Strategy)", [
+        "6-Layer Transformer (d=256)",
+        "Card drafting, map, shop, events",
+        "Sees offered cards & full map",
+        "Summary slots for deck & relics",
+        "Forced exploration floor (6%)",
+        "3-card Exhaust synergy packs",
     ], "#fcf3ee", "#b55436", "#8f3c22")
 
     # Learner / Objective
-    box(675, 86, 276, 268, "Decoupled PPO Learner (GPU 0)", [
-        "w = clip(π / μ, max=2.0)  [P only]",
-        "ρ = exp(log π − log π_old)  [Trust Region]",
-        "L_clip = −w · min(ρA, clip(ρ)A)",
+    box(675, 86, 276, 268, "Decoupled Self-Play Trainer", [
+        "Each brain trains with its own",
+        "value head, temperature & schedule",
         "",
-        "Credit Assignment Alignment:",
-        "• Conserved Act 3 Return = 7.08",
-        "• Boss 1 (+1.5) → Boss 2+Win (+5.5)",
-        "• No GAE cut between Act 3 B1 & B2",
+        "Key Breakthroughs:",
+        "• Chain Act 3 Boss 1 & Boss 2",
+        "• Move Boss 1 reward (+1.5) to",
+        "  final victory (+5.5, total 7.08)",
+        "• Boost Act 1 Elite practice share",
         "",
-        "Optimizer & Throughput:",
-        "• Muon + Adam · EMA Eval Weights",
-        "• 30 GPU + 8 CPU8 Actors · 5,328 dec/s",
-        "• Canonical Feature Cache + 1ms Handoff",
+        "6× RTX 4090D Engineering:",
+        "• Muon + AdamW · EMA weights",
+        "• 30 GPU + 8 CPU actors",
+        "• 5,328 decisions/sec (+43.6%)",
     ], "#f6f8fa", "#2d4454", "#1d2d3a")
 
     # Arrows
@@ -302,14 +304,21 @@ def make_fig4_infra_and_cards():
 
     # LEFT: Infra throughput progression
     lx0, ly0, lw = 32, 66, 430
-    svg.append(f'<text x="{lx0}" y="28" font-family="{FONT}" font-size="15" font-weight="750" fill="#1d2d3a">A. 6× RTX 4090D Training Throughput Scaling</text>')
-    svg.append(f'<text x="{lx0}" y="46" font-family="{FONT}" font-size="11.5" fill="#5d6e7a">Accepted C+P decisions/sec (3,710 → 5,328 dec/s, +43.6% end-to-end)</text>')
+    svg.append(f'<text x="{lx0}" y="28" font-family="{FONT}" font-size="15" font-weight="750" fill="#1d2d3a">A. Training Speedup on 6× RTX 4090D</text>')
+    svg.append(f'<text x="{lx0}" y="46" font-family="{FONT}" font-size="11.5" fill="#5d6e7a">Throughput from 3,710 → 5,328 decisions/sec (+43.6%)</text>')
 
+    infra_labels = [
+        "Initial Baseline (30 GPU workers)",
+        "Encoder Reuse + Transfer Overlap",
+        "Hybrid 30 GPU + 8 Pinned CPU Workers",
+        "Temporary Queue-Backpressure Dip",
+        "Feature Cache + 1ms Handoff (Final)",
+    ]
     infra = cf["infra_progression"]
     cols = ["#7d919b", "#2d838a", "#21737a", "#b55436", "#267048"]
     for i, item in enumerate(infra):
         by = ly0 + i * 58
-        lbl = item["stage"]
+        lbl = infra_labels[i] if i < len(infra_labels) else item["stage"]
         dps = item["dps"]
         svg.append(f'<text x="{lx0}" y="{by+12}" font-family="{FONT}" font-size="11.5" font-weight="650" fill="#1d2d3a">{esc(lbl)}</text>')
         svg.append(f'<text x="{lx0+lw}" y="{by+12}" text-anchor="end" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{cols[i]}">{dps:,} dec/s ({item["update_s"]}s)</text>')
@@ -317,10 +326,10 @@ def make_fig4_infra_and_cards():
         bw = lw * (dps / 5800.0)
         svg.append(f'<rect x="{lx0}" y="{by+19}" width="{bw:.1f}" height="20" rx="4" fill="{cols[i]}"/>')
 
-    # RIGHT: Act-sensitive EMA Greedy drafting (Act 1 -> Act 2 -> Act 3)
+    # RIGHT: Act-sensitive drafting (Act 1 -> Act 2 -> Act 3)
     rx0, ry0, rw = 515, 66, 430
-    svg.append(f'<text x="{rx0}" y="28" font-family="{FONT}" font-size="15" font-weight="750" fill="#1d2d3a">B. Act-Sensitive EMA Greedy Drafting (v{latest["v"]})</text>')
-    svg.append(f'<text x="{rx0}" y="46" font-family="{FONT}" font-size="11.5" fill="#5d6e7a">Act 1 Frontload (top) vs Act 2–3 Exhaust/Scaling Engines (bottom)</text>')
+    svg.append(f'<text x="{rx0}" y="28" font-family="{FONT}" font-size="15" font-weight="750" fill="#1d2d3a">B. How an 86% AI Drafts Across Acts</text>')
+    svg.append(f'<text x="{rx0}" y="46" font-family="{FONT}" font-size="11.5" fill="#5d6e7a">Act 1 Frontload (top) vs. Act 2–3 Scaling Engines (bottom)</text>')
 
     showcase = [
         ("UNRELENTING", "#b55436"),

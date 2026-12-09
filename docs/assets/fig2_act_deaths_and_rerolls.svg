@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" width="980" height="390">
 <rect width="980" height="390" fill="#ffffff" rx="12"/>
 <rect x="0.5" y="0.5" width="979" height="389" fill="none" stroke="#dbe2e5" rx="12"/>
-<text x="56" y="28" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="750" fill="#1d2d3a">A. Act 3 Double-Boss Deaths Collapsed Under Step C</text>
-<text x="56" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#5d6e7a">Deaths per 2,000 BPMON1 seeds: Boss 1 (46.5 → 16) &amp; Boss 2 (193 → 93)</text>
+<text x="56" y="28" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="750" fill="#1d2d3a">A. Act 3 Double-Boss Deaths Dropped by Half</text>
+<text x="56" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#5d6e7a">Deaths per 2,000 runs: Boss 1 (46 → 16) &amp; Boss 2 (193 → 93)</text>
 <rect x="150.5" y="62" width="335.5" height="265" fill="#ebf5f5"/>
 <line x1="150.5" y1="62" x2="150.5" y2="327" stroke="#b55436" stroke-dasharray="4,3"/>
-<text x="156.5" y="77" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#b55436">Step C (act3_chain_cut=False + shift)</text>
+<text x="156.5" y="77" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#b55436">Chained Act 3 Bosses + Reward Shift</text>
 <line x1="56" y1="327.0" x2="486" y2="327.0" stroke="#e4eaed"/>
 <text x="48" y="331.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#5d6e7a">0</text>
 <line x1="56" y1="276.0" x2="486" y2="276.0" stroke="#e4eaed"/>
@@ -31,26 +31,26 @@
 <text x="194" y="374" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d2d3a">Act 3 Boss 1</text>
 <line x1="286" y1="370" x2="304" y2="370" stroke="#c88a2b" stroke-width="1.8" stroke-dasharray="4,3"/>
 <text x="309" y="374" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d2d3a">Act 1 Elite (persistent)</text>
-<text x="540" y="28" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="750" fill="#1d2d3a">B. Counterfactual Rerolls of v9732 Losses (8× Seeds)</text>
-<text x="540" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#5d6e7a">Act 1 losses are ~76% winnable; Act 3 loses -11.9pp in Boss 1</text>
-<text x="540" y="80" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1d2d3a">Act 1 Boss Losses (64×8)</text>
+<text x="540" y="28" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="750" fill="#1d2d3a">B. Replaying Lost Fights 8× Each (80% Plateau)</text>
+<text x="540" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#5d6e7a">Act 1 losses were ~76% winnable; Act 3 lost 11.9% in Boss 1</text>
+<text x="540" y="80" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1d2d3a">Act 1 Boss Losses (64 fights × 8)</text>
 <text x="950" y="80" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#267048">76.4%</text>
 <rect x="540" y="88" width="410" height="24" rx="5" fill="#edf2f4"/>
 <rect x="540" y="88" width="313.2" height="24" rx="5" fill="#267048"/>
-<text x="548" y="104" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="650" fill="#ffffff">3.1% doomed</text>
-<text x="540" y="144" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1d2d3a">Act 1 Elite Losses (37×8)</text>
+<text x="548" y="104" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="650" fill="#ffffff">Only 3.1% unwinnable (0/8)</text>
+<text x="540" y="144" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1d2d3a">Act 1 Elite Losses (37 fights × 8)</text>
 <text x="950" y="144" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#267048">76.0%</text>
 <rect x="540" y="152" width="410" height="24" rx="5" fill="#edf2f4"/>
 <rect x="540" y="152" width="311.6" height="24" rx="5" fill="#267048"/>
-<text x="548" y="168" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="650" fill="#ffffff">2.7% doomed (0% sampled)</text>
-<text x="540" y="208" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1d2d3a">Act 3 B1→B2 Chain (40×8)</text>
+<text x="548" y="168" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="650" fill="#ffffff">Only 2.7% unwinnable (0/8)</text>
+<text x="540" y="208" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1d2d3a">Act 3 Boss 1 → Boss 2 Chain (40 × 8)</text>
 <text x="950" y="208" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#21737a">56.9%</text>
 <rect x="540" y="216" width="410" height="24" rx="5" fill="#edf2f4"/>
 <rect x="540" y="216" width="233.3" height="24" rx="5" fill="#21737a"/>
-<text x="548" y="232" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="650" fill="#ffffff">12.5% doomed</text>
-<text x="540" y="272" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1d2d3a">Act 3 B2 Entry (40×8)</text>
+<text x="548" y="232" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="650" fill="#ffffff">12.5% unwinnable (0/8)</text>
+<text x="540" y="272" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1d2d3a">Act 3 Boss 2 Entry Only (40 × 8)</text>
 <text x="950" y="272" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#b55436">45.0%</text>
 <rect x="540" y="280" width="410" height="24" rx="5" fill="#edf2f4"/>
 <rect x="540" y="280" width="184.5" height="24" rx="5" fill="#b55436"/>
-<text x="548" y="296" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="650" fill="#ffffff">27.5% doomed (-11.9pp)</text>
+<text x="548" y="296" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="650" fill="#ffffff">27.5% unwinnable (-11.9pp)</text>
 </svg>

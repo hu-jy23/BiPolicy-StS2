@@ -1,53 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 410" width="980" height="410">
 <rect width="980" height="410" fill="#ffffff" rx="12"/>
 <rect x="0.5" y="0.5" width="979" height="409" fill="none" stroke="#dbe2e5" rx="12"/>
-<text x="32" y="30" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="750" fill="#1d2d3a">BiPolicy Architecture — Decoupled Combat (C) &amp; Planning (P) Networks</text>
-<text x="32" y="49" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5d6e7a">Shared Format-29 Observation · Role-Specific Token Pruning · Independent 6L×256 Entity Transformers · Decoupled Off-Policy PPO</text>
+<text x="32" y="30" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="16" font-weight="750" fill="#1d2d3a">Two-Brain Architecture — Separate Combat &amp; Deckbuilding Networks</text>
+<text x="32" y="49" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#5d6e7a">Entity-Level Game State · Two Specialized 6-Layer Transformers · Decoupled Self-Play RL (Zero Tree Search)</text>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#4f6673"/></marker></defs>
 <rect x="28" y="130" width="178" height="150" rx="9" fill="#f2f6f8" stroke="#6d8894" stroke-width="1.4"/>
-<text x="40" y="152" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="750" fill="#1d2d3a">Headless StS2 Host</text>
-<text x="40" y="170" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">sts2.dll v0.114.0 (.NET 9)</text>
-<text x="40" y="186" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Format-29 Entity Tokens</text>
-<text x="40" y="202" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">18 TokenKinds (Cards,</text>
-<text x="40" y="218" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Relics, Enemies, Potions,</text>
-<text x="40" y="234" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Map, Shop, Events)</text>
-<text x="40" y="250" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Mode.RUN + Mode.COMBAT</text>
+<text x="40" y="152" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="750" fill="#1d2d3a">StS2 Game State</text>
+<text x="40" y="170" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Ironclad Ascension 10</text>
+<text x="40" y="186" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Entity-level view of:</text>
+<text x="40" y="202" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">• Cards, Enemies, Potions</text>
+<text x="40" y="218" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">• Relics, Map, Shop, Events</text>
+<text x="40" y="234" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Full Runs + Targeted</text>
+<text x="40" y="250" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Combat Practice Mode</text>
 <rect x="236" y="165" width="118" height="82" rx="9" fill="#fdf6e7" stroke="#c48426" stroke-width="1.4"/>
-<text x="248" y="187" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="750" fill="#8c550d">Role Router</text>
-<text x="248" y="205" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">in_combat == 1</text>
-<text x="248" y="221" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">→ Role.C</text>
-<text x="248" y="237" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">else → Role.P</text>
+<text x="248" y="187" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="750" fill="#8c550d">Decision Router</text>
+<text x="248" y="205" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">In Combat?</text>
+<text x="248" y="221" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">→ Combat Brain</text>
+<text x="248" y="237" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Else → Deck Brain</text>
 <rect x="390" y="74" width="245" height="132" rx="9" fill="#eaf4f4" stroke="#21737a" stroke-width="1.4"/>
-<text x="402" y="96" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="750" fill="#175459">C · Combat Controller</text>
-<text x="402" y="114" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">6L × d=256 Entity Transformer</text>
-<text x="402" y="130" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Hand / Enemies / Powers / Potions</text>
-<text x="402" y="146" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">bind_pool: Draw / Discard / Relics</text>
-<text x="402" y="162" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">HL-Gauss Value V_C + Aux Heads</text>
-<text x="402" y="178" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Mode.COMBAT (50%): Boss Chain 70%</text>
-<text x="402" y="194" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Mode.RUN: act3_chain_cut = False</text>
+<text x="402" y="96" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="750" fill="#175459">Combat Brain (Tactics)</text>
+<text x="402" y="114" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">6-Layer Transformer (d=256)</text>
+<text x="402" y="130" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Card play, targeting &amp; potions</text>
+<text x="402" y="146" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Sees hand, enemies &amp; intents</text>
+<text x="402" y="162" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Predicts win/survival value</text>
+<text x="402" y="178" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Trains on Act 3 Boss 1→2</text>
+<text x="402" y="194" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">as one continuous battle</text>
 <rect x="390" y="228" width="245" height="140" rx="9" fill="#fcf3ee" stroke="#b55436" stroke-width="1.4"/>
-<text x="402" y="250" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="750" fill="#8f3c22">P · Out-of-Combat Planner</text>
-<text x="402" y="268" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">6L × d=256 Entity Transformer</text>
-<text x="402" y="284" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Offers / Map / Shop / Events</text>
-<text x="402" y="300" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">bind_pool: Owned Relics &amp; Deck</text>
-<text x="402" y="316" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">HL-Gauss Value V_P ([-2.5, 8.0])</text>
-<text x="402" y="332" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Odds-Space Explore Floor (6%)</text>
-<text x="402" y="348" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Temp Anneal 1.0 → 0.9 → 0.8</text>
+<text x="402" y="250" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="750" fill="#8f3c22">Deckbuilding Brain (Strategy)</text>
+<text x="402" y="268" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">6-Layer Transformer (d=256)</text>
+<text x="402" y="284" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Card drafting, map, shop, events</text>
+<text x="402" y="300" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Sees offered cards &amp; full map</text>
+<text x="402" y="316" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Summary slots for deck &amp; relics</text>
+<text x="402" y="332" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Forced exploration floor (6%)</text>
+<text x="402" y="348" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">3-card Exhaust synergy packs</text>
 <rect x="675" y="86" width="276" height="268" rx="9" fill="#f6f8fa" stroke="#2d4454" stroke-width="1.4"/>
-<text x="687" y="108" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="750" fill="#1d2d3a">Decoupled PPO Learner (GPU 0)</text>
-<text x="687" y="126" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">w = clip(π / μ, max=2.0)  [P only]</text>
-<text x="687" y="142" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">ρ = exp(log π − log π_old)  [Trust Region]</text>
-<text x="687" y="158" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">L_clip = −w · min(ρA, clip(ρ)A)</text>
-<text x="687" y="174" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966"></text>
-<text x="687" y="190" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Credit Assignment Alignment:</text>
-<text x="687" y="206" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">• Conserved Act 3 Return = 7.08</text>
-<text x="687" y="222" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">• Boss 1 (+1.5) → Boss 2+Win (+5.5)</text>
-<text x="687" y="238" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">• No GAE cut between Act 3 B1 &amp; B2</text>
+<text x="687" y="108" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" font-weight="750" fill="#1d2d3a">Decoupled Self-Play Trainer</text>
+<text x="687" y="126" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Each brain trains with its own</text>
+<text x="687" y="142" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">value head, temperature &amp; schedule</text>
+<text x="687" y="158" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966"></text>
+<text x="687" y="174" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Key Breakthroughs:</text>
+<text x="687" y="190" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">• Chain Act 3 Boss 1 &amp; Boss 2</text>
+<text x="687" y="206" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">• Move Boss 1 reward (+1.5) to</text>
+<text x="687" y="222" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">  final victory (+5.5, total 7.08)</text>
+<text x="687" y="238" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">• Boost Act 1 Elite practice share</text>
 <text x="687" y="254" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966"></text>
-<text x="687" y="270" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">Optimizer &amp; Throughput:</text>
-<text x="687" y="286" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">• Muon + Adam · EMA Eval Weights</text>
-<text x="687" y="302" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">• 30 GPU + 8 CPU8 Actors · 5,328 dec/s</text>
-<text x="687" y="318" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">• Canonical Feature Cache + 1ms Handoff</text>
+<text x="687" y="270" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">6× RTX 4090D Engineering:</text>
+<text x="687" y="286" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">• Muon + AdamW · EMA weights</text>
+<text x="687" y="302" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">• 30 GPU + 8 CPU actors</text>
+<text x="687" y="318" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#465966">• 5,328 decisions/sec (+43.6%)</text>
 <line x1="206" y1="205" x2="234" y2="205" stroke="#4f6673" stroke-width="1.8" marker-end="url(#arr)"/>
 <line x1="354" y1="190" x2="388" y2="145" stroke="#4f6673" stroke-width="1.8" marker-end="url(#arr)"/>
 <line x1="354" y1="222" x2="388" y2="285" stroke="#4f6673" stroke-width="1.8" marker-end="url(#arr)"/>

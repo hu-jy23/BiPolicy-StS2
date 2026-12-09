@@ -1,30 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" width="980" height="390">
 <rect width="980" height="390" fill="#ffffff" rx="12"/>
 <rect x="0.5" y="0.5" width="979" height="389" fill="none" stroke="#dbe2e5" rx="12"/>
-<text x="32" y="28" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="750" fill="#1d2d3a">A. 6× RTX 4090D Training Throughput Scaling</text>
-<text x="32" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#5d6e7a">Accepted C+P decisions/sec (3,710 → 5,328 dec/s, +43.6% end-to-end)</text>
-<text x="32" y="78" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Initial 68h Baseline (30 GPU Actors)</text>
+<text x="32" y="28" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="750" fill="#1d2d3a">A. Training Speedup on 6× RTX 4090D</text>
+<text x="32" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#5d6e7a">Throughput from 3,710 → 5,328 decisions/sec (+43.6%)</text>
+<text x="32" y="78" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Initial Baseline (30 GPU workers)</text>
 <text x="462" y="78" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7d919b">3,710 dec/s (36.3s)</text>
 <rect x="32" y="85" width="430" height="20" rx="4" fill="#edf2f4"/>
 <rect x="32" y="85" width="275.1" height="20" rx="4" fill="#7d919b"/>
-<text x="32" y="136" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Actor Reuse + Indices + Overlap (T009/T011)</text>
+<text x="32" y="136" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Encoder Reuse + Transfer Overlap</text>
 <text x="462" y="136" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2d838a">4,845 dec/s (21.2s)</text>
 <rect x="32" y="143" width="430" height="20" rx="4" fill="#edf2f4"/>
 <rect x="32" y="143" width="359.2" height="20" rx="4" fill="#2d838a"/>
-<text x="32" y="194" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Hybrid 30 GPU + 8 NUMA-Pinned CPU Actors</text>
+<text x="32" y="194" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Hybrid 30 GPU + 8 Pinned CPU Workers</text>
 <text x="462" y="194" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#21737a">5,105 dec/s (19.7s)</text>
 <rect x="32" y="201" width="430" height="20" rx="4" fill="#edf2f4"/>
 <rect x="32" y="201" width="378.5" height="20" rx="4" fill="#21737a"/>
-<text x="32" y="252" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Step D Backpressure Regression (pre-fix)</text>
+<text x="32" y="252" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Temporary Queue-Backpressure Dip</text>
 <text x="462" y="252" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#b55436">4,353 dec/s (24.5s)</text>
 <rect x="32" y="259" width="430" height="20" rx="4" fill="#edf2f4"/>
 <rect x="32" y="259" width="322.7" height="20" rx="4" fill="#b55436"/>
-<text x="32" y="310" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Canonical Feature Cache + 1ms Handoff (Final)</text>
+<text x="32" y="310" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Feature Cache + 1ms Handoff (Final)</text>
 <text x="462" y="310" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#267048">5,328 dec/s (18.6s)</text>
 <rect x="32" y="317" width="430" height="20" rx="4" fill="#edf2f4"/>
 <rect x="32" y="317" width="395.0" height="20" rx="4" fill="#267048"/>
-<text x="515" y="28" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="750" fill="#1d2d3a">B. Act-Sensitive EMA Greedy Drafting (v15867)</text>
-<text x="515" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#5d6e7a">Act 1 Frontload (top) vs Act 2–3 Exhaust/Scaling Engines (bottom)</text>
+<text x="515" y="28" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="750" fill="#1d2d3a">B. How an 86% AI Drafts Across Acts</text>
+<text x="515" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#5d6e7a">Act 1 Frontload (top) vs. Act 2–3 Scaling Engines (bottom)</text>
 <text x="515" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1d2d3a">UNRELENTING</text>
 <rect x="633" y="69" width="95" height="16" rx="3" fill="#edf2f4"/>
 <rect x="633" y="69" width="83.3" height="16" rx="3" fill="#b55436" opacity="0.55"/>

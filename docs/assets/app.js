@@ -15,150 +15,150 @@
 
   const I18N = {
     zh: {
-      nav_results: "评测曲线",
-      nav_arch: "双网架构",
-      nav_anatomy: "反事实解剖",
-      nav_recipe: "训练配方",
-      nav_cards: "贪心卡牌库",
-      nav_infra: "六卡工程",
-      nav_limits: "反思与边界",
-      eyebrow: "SLAY THE SPIRE 2 · IRONCLAD ASCENSION 10 · DOUBLE-POLICY RL (ZERO SEARCH)",
-      hero_title: "BiPolicy：面向《杀戮尖塔 2》的战斗-规划解耦双策略强化学习",
-      hero_sub: "在不依赖任何树搜索（零 MCTS / 零前瞻）的纯神经网络策略下，将铁甲战士进阶 10（A10）在 2,000 固定种子基准（BPMON1）上的胜率从 79.5% 平台期推升至 87.00% 峰值（近 7 窗稳态 ~85.9%），第三幕双 Boss 条件通关率突破 93.6%。",
-      btn_recipe: "查看 Step A→D 完整配方",
-      btn_cards: "探索 87% 胜率铁甲卡牌库",
-      btn_data: "原始数据 JSON",
-      kpi1_lbl: "BPMON1 峰值胜率 (2,000 固定种子)",
-      kpi2_lbl: "Step C+D 净增益 (配对 McNemar)",
-      kpi3_lbl: "训练规模与 6×4090D 有效吞吐",
-      kpi4_lbl: "纯策略推理（零搜索）",
-      kpi4_val: "双网 6L×256",
-      kpi4_sub: "C（战斗）+ P（局外规划）完全解耦，单次前向毫秒级决策",
-      s1_eye: "SECTION 01 · FULL EVALUATION & TRAINING TRAJECTORY",
-      s1_title: "全周期曲线：从 79.5% 平台期到 87.00% 峰值",
-      s1_desc: "基于 2,000 颗固定种子（BPMON1，EMA 权重贪心评估）全程跟踪。Step C 与 Step D 的定向改动彻底打破了 v9452–v10861 的 80% 平台期，在完全相同的 2,000 种子上实现高度显著跃升（p < 0.0001）。悬停曲线任意点可查看精确分幕明细。",
-      tab_wr: "总胜率 & 训练鸿沟",
-      tab_a3: "第三幕双 Boss 死亡崩塌",
-      tab_acts: "分幕条件通关率",
-      tab_ppo: "PPO 熵与局内行为",
-      mcnemar_title: "关键里程碑配对 McNemar 统计检验（同 2,000 固定种子）",
-      th_milestone: "阶段对比",
-      th_before: "起点",
-      th_after: "终点",
-      th_diff: "净增量",
-      th_flips: "翻转 (+胜/-负)",
-      th_zp: "z / p 值",
-      s2_eye: "SECTION 02 · ARCHITECTURE & REPRESENTATION",
-      s2_title: "为什么选择 Double-Policy（BiPolicy）架构？",
-      s2_desc: "《杀戮尖塔 2》天然包含两个时间尺度与输入结构迥异的子问题：局内战斗（C，高频微操、手牌与敌人意图）和局外规划（P，低频长程信用分配、选牌/路线/商店/事件）。BiPolicy 将两者彻底解耦为两套独立的 6 层 d=256 Entity Transformer，各自对 Format-29 实体流做非对称裁剪，从而支持差异化采样温度、探索地板、梯度管理与离线练习配比。",
-      s3_eye: "SECTION 03 · COUNTERFACTUAL FAILURE ANATOMY",
-      s3_title: "先解剖、再动刀：v9732 全量零误差回放与 2,576 场反事实重滚",
-      s3_desc: "在 79.55% 平台期（v9732），我们没有盲目调参，而是对 Act 3 双 Boss（435 局）与 Act 1 败局（304 局）做 100% 零误差只读复现，并在战前快照上换随机发牌种子重滚 8 次（共 2,576 场），把“构筑死局”“前期掉血损耗”与“微操方差”彻底拆开。",
-      s4_eye: "SECTION 04 · THE COMPLETE TRAINING RECIPE (STEP A → D)",
-      s4_title: "核心训练配方：驱动 +6.85 pp 突破的五项关键机制",
-      s4_desc: "所有配方均以可复现 JSON（configs/cluster6-step*.json）与单元测试归档，支持热续训零价值跳变。",
-      s5_eye: "SECTION 05 · EMA GREEDY CARD INTELLIGENCE EXPLORER",
-      s5_title: "透视 87% 铁甲的大脑：在线评测内联 EMA Greedy 单卡统计",
-      s5_desc: "通过在正常 2,000 种子评测中零额外推理开销地记录全部 25,000+ 次选牌界面，我们首次把“训练概率（Prob%）”与“实战贪心选取（EMA Greedy Pick%）”逐卡对齐，揭示了训练噪声稀释、分幕构筑节奏与 argmax 悬崖。",
-      snap_peak: "峰值快照",
-      snap_latest: "最新快照",
+      nav_results: "胜率曲线",
+      nav_cards: "AI 选牌库",
+      nav_anatomy: "败局解剖",
+      nav_arch: "双脑设计",
+      nav_recipe: "破局五招",
+      nav_infra: "训练提速",
+      nav_limits: "反思与展望",
+      eyebrow: "SLAY THE SPIRE 2 · IRONCLAD ASCENSION 10 · ZERO-SEARCH TWO-BRAIN AI",
+      hero_title: "BiPolicy-StS2：不靠“读档”与“穷举搜索”，双脑 AI 挑战铁甲进阶 10",
+      hero_sub: "完全不看牌堆顺序、不做未来推演，只凭神经网络直觉出牌。我们将《杀戮尖塔 2》拆成“战斗大脑”和“构筑大脑”两个独立 AI，在 2,000 局固定随机种子的严苛测试中，从 80% 瓶颈突破至 87.00% 胜率，进入第三幕面对双 Boss 时的通关率达到 93.6%。",
+      btn_cards: "探索 87% 胜率 AI 的选牌库",
+      btn_recipe: "它是怎么突破 80% 瓶颈的？",
+      btn_data: "原始评测数据 JSON",
+      kpi1_lbl: "2,000 局固定种子最高胜率",
+      kpi2_lbl: "打破 80% 瓶颈后的净提升",
+      kpi3_lbl: "纯自博弈训练规模",
+      kpi4_lbl: "实战出牌方式（零搜索）",
+      kpi4_val: "双脑直觉",
+      kpi4_sub: "战斗脑 + 构筑脑各司其职，单次前向毫秒级出牌",
+      s1_eye: "SECTION 01 · WIN-RATE JOURNEY",
+      s1_title: "从 0% 到 87%：2,000 局固定种子的成长轨迹",
+      s1_desc: "为了杜绝“挑好种子秀操作”，我们在训练全程固定使用同一批 2,000 个随机种子，先后做了 73 次全量无搜索测试。悬停曲线任意节点，即可查看每一幕的详细过关率与阵亡分布。",
+      tab_wr: "总胜率成长曲线",
+      tab_a3: "第三幕双 Boss 阵亡腰斩",
+      tab_acts: "三幕各自通关率",
+      tab_ppo: "训练探索度与预测准度",
+      mcnemar_title: "关键阶段对比（完全相同的 2,000 个随机种子逐局对照）",
+      th_milestone: "成长阶段对比",
+      th_before: "改造前",
+      th_after: "改造后",
+      th_diff: "胜率提升",
+      th_flips: "逐局翻转 (+多赢/-多输)",
+      th_zp: "统计显著性",
+      s2_eye: "SECTION 04 · TWO-BRAIN ARCHITECTURE",
+      s2_title: "为什么拆成“战斗大脑”和“构筑大脑”两个独立 AI？",
+      s2_desc: "打一场战斗要走几十步，追求算清每一点伤害与格挡；而选牌、走地图、逛商店一整局只有四五十步，决定的是 30 层之后能不能打过双 Boss。把这两种截然不同的思考拆给两个独立神经网络，训练起来互不干扰。",
+      s3_eye: "SECTION 03 · DETECTIVE WORK BEFORE TUNING",
+      s3_title: "为什么一度卡在 80%？2,576 次“残局重打”揭开真相",
+      s3_desc: "当 AI 的胜率长期停在 80% 上不去时，我们没有盲目调参，而是把几百场败局原封不动回放出来，再在战前存档点换随机发牌重打 8 遍（共 2,576 场），把“发牌员判死刑”和“AI 自己失误”彻底拆开。",
+      s4_eye: "SECTION 05 · FIVE IDEAS THAT BROKE THE 80% CEILING",
+      s4_title: "从 80% 冲到 87%：真正奏效的五招训练方法",
+      s4_desc: "所有改动都直接来自前面的败局解剖，并整理成了可直接复现的配置文件与单元测试。",
+      s5_eye: "SECTION 02 · INSIDE AN 87% IRONCLAD BRAIN",
+      s5_title: "87% 胜率的 AI 到底爱拿什么牌？80 张铁甲卡牌全透视",
+      s5_desc: "我们在 2,000 局实战测试中记录了超过 25,000 次选牌界面，完整统计了 AI 对全部 80 张铁甲战士卡牌的真实偏好：一幕怎么抢节奏、二三幕怎么转后期引擎、拿到哪些牌胜率最高，都可以直接搜索和排序。",
+      snap_peak: "历史峰值版",
+      snap_latest: "最新稳态版",
       f_all: "全部 80 卡",
-      f_core: "核心大核 (≥50%)",
-      f_a1: "一幕即战力 (A1≫A3)",
-      f_scale: "二三幕引擎 (A3≫A1)",
-      f_dilute: "训练被稀释 (G≫T)",
-      f_phantom: "采样幻象 (T≫G)",
-      f_watch: "Step C/D 追踪池",
-      search_ph: "搜索卡牌英文或中文名...",
+      f_core: "核心必拿 (≥50%)",
+      f_a1: "一幕抢节奏 (前高后低)",
+      f_scale: "二三幕引擎 (前低后高)",
+      f_dilute: "实战远比训练更爱拿",
+      f_phantom: "训练虚高 · 实战不拿",
+      f_watch: "消耗流与重点观察卡",
+      search_ph: "搜索卡牌英文名或关键词...",
       th_card: "卡牌",
       th_rar: "稀有度",
-      th_gpick: "Greedy 选取%",
-      th_acts: "A1 / A2 / A3%",
-      th_ghold: "持有率%",
-      th_ghwr: "持有胜率",
-      th_tnat: "训练 Prob%",
-      th_gap: "G − T 差值",
-      th_dadv: "MC dAdv",
-      timeline_title: "EMA Greedy 选取率跨快照演变（v13878 → 最新，追踪 Step C 尾段与 Step D 消耗包影响）",
-      s6_eye: "SECTION 06 · SYSTEMS & 6×4090D INFRASTRUCTURE",
-      s6_title: "系统工程：从 3,710 到 5,328 dec/s 的六卡极致压榨",
-      s6_desc: "在不改变任何数学语义（通过确定性 GPU 全状态/优化器/EMA/RNG 逐位相等验收）的前提下，我们将 6× RTX 4090D 吞吐提升 +43.6%，单次更新从 36.3s 压至 18.6s，彻底消除 GPU 气泡。",
-      s7_eye: "SECTION 07 · HONEST NEGATIVE RESULTS & OPEN FRONTIERS",
-      s7_title: "诚实记录：踩过的坑、负结果、自我更正与下一个天花板",
-      s7_desc: "真正有价值的工程复盘同样记录走不通的路和被数据推翻的直觉——这些负结果直接定义了迈向 90%+ 的下一步架构方向。",
+      th_gpick: "实战抓取率",
+      th_acts: "1 / 2 / 3 幕%",
+      th_ghold: "成局持有率",
+      th_ghwr: "持有局胜率",
+      th_tnat: "训练时选率",
+      th_gap: "实战 − 训练",
+      th_dadv: "边际胜率贡献",
+      timeline_title: "消耗流与关键单卡的实战抓取率演变（最近 9 次全量评测）",
+      s6_eye: "SECTION 06 · 6× RTX 4090D SPEED ENGINEERING",
+      s6_title: "六卡算力压榨：把训练速度从 3,710 拉到 5,328 次决策/秒",
+      s6_desc: "没有超算集群，只用一台 6× RTX 4090D 机器跑完 21.2 亿次决策。我们在严格保证训练数学逐位等价的前提下，把有效吞吐提升了 +43.6%。",
+      s7_eye: "SECTION 07 · HONEST LESSONS & THE ROAD TO 90%+",
+      s7_title: "坦诚复盘：走不通的弯路，以及冲向 90%+ 的最后两道墙",
+      s7_desc: "同样坦诚地记录被实证推翻的直觉和尚未攻克的上限，让后来者少走弯路。",
     },
     en: {
-      nav_results: "Curves",
-      nav_arch: "Architecture",
-      nav_anatomy: "Counterfactuals",
-      nav_recipe: "Recipe",
-      nav_cards: "Card Explorer",
-      nav_infra: "Systems",
-      nav_limits: "Frontiers",
-      eyebrow: "SLAY THE SPIRE 2 · IRONCLAD ASCENSION 10 · DOUBLE-POLICY RL (ZERO SEARCH)",
-      hero_title: "BiPolicy: Decoupled Combat & Planning RL for Slay the Spire 2",
-      hero_sub: "A pure neural policy (zero MCTS / zero lookahead) for Ironclad Ascension 10 that broke through the 79.5% plateau to reach an 87.00% peak on the 2,000-seed BPMON1 benchmark (~85.9% steady across the last 7 snapshots), lifting Act 3 Double-Boss conditional clear rate above 93.6%.",
-      btn_recipe: "Explore Step A→D Recipe",
-      btn_cards: "Inspect 87% Card Brain",
-      btn_data: "Raw JSON Data",
-      kpi1_lbl: "Peak BPMON1 Win Rate (2,000 Fixed Seeds)",
-      kpi2_lbl: "Step C+D Net Gain (Paired McNemar)",
-      kpi3_lbl: "Scale & 6×4090D Throughput",
-      kpi4_lbl: "Pure Policy (Zero Search)",
-      kpi4_val: "Dual 6L×256",
-      kpi4_sub: "Decoupled C (Combat) + P (Planner), single-pass millisecond inference",
-      s1_eye: "SECTION 01 · FULL EVALUATION & TRAINING TRAJECTORY",
-      s1_title: "Full Trajectory: Breaking the 79.5% Plateau to 87.00% Peak",
-      s1_desc: "Evaluated on 2,000 fixed BPMON1 seeds (EMA greedy weights) across 73+ checkpoints. Targeted Step C & Step D interventions shattered the v9452–v10861 plateau with high paired statistical significance (p < 0.0001). Hover any point for exact per-act breakdowns.",
-      tab_wr: "Win Rate & Train Gap",
-      tab_a3: "Act 3 Double-Boss Collapse",
+      nav_results: "Win Curve",
+      nav_cards: "Card Brain",
+      nav_anatomy: "Loss Anatomy",
+      nav_arch: "Two Brains",
+      nav_recipe: "5 Key Ideas",
+      nav_infra: "Speedup",
+      nav_limits: "Lessons",
+      eyebrow: "SLAY THE SPIRE 2 · IRONCLAD ASCENSION 10 · ZERO-SEARCH TWO-BRAIN AI",
+      hero_title: "BiPolicy-StS2: Two-Brain AI Reaching 87% on Ironclad A10 Without Tree Search",
+      hero_sub: "No save-scumming, no peeking at draw order, and zero lookahead search. By splitting Slay the Spire 2 into a Combat Brain and a Deckbuilding Brain, our pure neural AI broke through an 80% plateau to hit an 87.00% peak across 2,000 fixed seeds—clearing Act 3's double boss 93.6% of the time.",
+      btn_cards: "Explore the 87% AI's Card Picks",
+      btn_recipe: "How We Broke the 80% Ceiling",
+      btn_data: "Raw Benchmark JSON",
+      kpi1_lbl: "Peak Win Rate (2,000 Fixed Seeds)",
+      kpi2_lbl: "Net Gain Past the 80% Ceiling",
+      kpi3_lbl: "Pure Self-Play Training Scale",
+      kpi4_lbl: "Direct Play (Zero Search)",
+      kpi4_val: "Two Brains",
+      kpi4_sub: "Separate Combat & Deckbuilding networks, millisecond decisions",
+      s1_eye: "SECTION 01 · WIN-RATE JOURNEY",
+      s1_title: "From 0% to 87%: Full 2,000-Seed Benchmark Trajectory",
+      s1_desc: "To keep evaluation 100% fair, we tested on the exact same 2,000 fixed seeds 73 times with zero lookahead search. Hover any point on the curve for per-act survival and death counts.",
+      tab_wr: "Overall Win Rate",
+      tab_a3: "Act 3 Double-Boss Drop",
       tab_acts: "Per-Act Survival",
-      tab_ppo: "PPO Entropy & Macros",
-      mcnemar_title: "Paired McNemar Significance Tests (Identical 2,000-Seed Panel)",
-      th_milestone: "Comparison",
-      th_before: "Baseline",
-      th_after: "Target",
-      th_diff: "Net Delta",
-      th_flips: "Flips (+Won/-Lost)",
-      th_zp: "z / p-value",
-      s2_eye: "SECTION 02 · ARCHITECTURE & REPRESENTATION",
-      s2_title: "Why a Decoupled Double-Policy (BiPolicy) Architecture?",
-      s2_desc: "Slay the Spire 2 naturally splits into two regimes with distinct horizons and observation structure: high-frequency Combat micro (C) and long-horizon out-of-combat Planning (P: drafts, map routing, shops, events). BiPolicy uses two independent 6-layer d=256 Entity Transformers over shared Format-29 tokens with role-specific pruning, enabling independent temperature schedules, exploration floors, gradient controls, and targeted combat practice.",
-      s3_eye: "SECTION 03 · COUNTERFACTUAL FAILURE ANATOMY",
-      s3_title: "Diagnose Before Tuning: Zero-Mismatch Replays & 2,576 Counterfactual Rerolls",
-      s3_desc: "At the 79.55% plateau (v9732), instead of blind hyperparameter sweeps, we ran exact zero-mismatch replays of Act 3 Double-Boss (435 runs) and Act 1 losses (304 runs) plus 8× RNG-rerolled counterfactuals (2,576 fights total) to separate unwinnable decks, Boss 1 attrition, and combat execution variance.",
-      s4_eye: "SECTION 04 · THE COMPLETE TRAINING RECIPE (STEP A → D)",
-      s4_title: "The Training Recipe: Five Key Mechanisms Behind the +6.85 pp Leap",
-      s4_desc: "Every intervention is archived as reproducible JSON recipes (configs/cluster6-step*.json) and unit tests, engineered for zero-shock warm resumption.",
-      s5_eye: "SECTION 05 · EMA GREEDY CARD INTELLIGENCE EXPLORER",
-      s5_title: "Inside an 87% Ironclad Brain: Inline EMA Greedy Card Telemetry",
-      s5_desc: "By logging all 25,000+ card reward slates inline during normal 2,000-seed evaluation with zero extra model forward passes, we aligned Training Prob% against real EMA Greedy Pick% across all 80 Ironclad cards—exposing training noise dilution, act-sensitive drafting, and argmax cliffs.",
-      snap_peak: "Peak Snapshot",
-      snap_latest: "Latest Snapshot",
+      tab_ppo: "Exploration & Value Fit",
+      mcnemar_title: "Head-to-Head Milestone Comparisons (Same 2,000 Seeds)",
+      th_milestone: "Milestone Comparison",
+      th_before: "Before",
+      th_after: "After",
+      th_diff: "Net Gain",
+      th_flips: "Seed Flips (+Won/-Lost)",
+      th_zp: "Significance",
+      s2_eye: "SECTION 04 · TWO-BRAIN ARCHITECTURE",
+      s2_title: "Why Split Combat and Deckbuilding Into Two Separate AI Brains?",
+      s2_desc: "A single fight takes dozens of tactical turns calculating exact lethal and block, while drafting, pathing, and shopping happen ~50 times a run to shape your deck 30 floors later. Separating them lets each brain specialize without interfering with the other.",
+      s3_eye: "SECTION 03 · DETECTIVE WORK BEFORE TUNING",
+      s3_title: "Why Was It Stuck at 80%? 2,576 Fight Replays Revealed the Truth",
+      s3_desc: "When win rate flatlined around 80%, we stopped guessing and replayed hundreds of lost runs verbatim—then rerolled each lost fight 8 times with fresh draw RNG (2,576 replays total) to separate truly unwinnable decks from fixable mistakes.",
+      s4_eye: "SECTION 05 · FIVE IDEAS THAT BROKE THE 80% CEILING",
+      s4_title: "From 80% to 87%: Five Training Changes That Actually Worked",
+      s4_desc: "Every change came directly from the replay findings above and is archived with reproducible configs and unit tests.",
+      s5_eye: "SECTION 02 · INSIDE AN 87% IRONCLAD BRAIN",
+      s5_title: "What Cards Does an 87% Ironclad AI Actually Love? All 80 Cards",
+      s5_desc: "Across 25,000+ card reward screens in 2,000 live benchmark runs, we logged every single pick and skip—search and sort all 80 Ironclad cards to see Act 1 tempo picks, Act 2–3 scaling engines, and win rates.",
+      snap_peak: "Peak Model",
+      snap_latest: "Latest Model",
       f_all: "All 80 Cards",
-      f_core: "Core Picks (≥50%)",
-      f_a1: "Act 1 Frontload (A1≫A3)",
-      f_scale: "Act 2–3 Engines (A3≫A1)",
-      f_dilute: "Diluted in Train (G≫T)",
-      f_phantom: "Sampling Phantoms (T≫G)",
-      f_watch: "Step C/D Watchlist",
-      search_ph: "Filter by card name...",
+      f_core: "Must-Picks (≥50%)",
+      f_a1: "Act 1 Tempo (Early ≫ Late)",
+      f_scale: "Late Engines (Late ≫ Early)",
+      f_dilute: "Picked More Live Than in Train",
+      f_phantom: "Training Mirage (Skipped Live)",
+      f_watch: "Exhaust & Tracked Cards",
+      search_ph: "Search card name...",
       th_card: "Card",
       th_rar: "Rarity",
-      th_gpick: "Greedy Pick%",
-      th_acts: "A1 / A2 / A3%",
-      th_ghold: "Hold%",
-      th_ghwr: "Hold WR",
-      th_tnat: "Train Prob%",
-      th_gap: "G − T Gap",
-      th_dadv: "MC dAdv",
-      timeline_title: "EMA Greedy Pick% Evolution Across Snapshots (v13878 → Latest, tracking Step C/D)",
-      s6_eye: "SECTION 06 · SYSTEMS & 6×4090D INFRASTRUCTURE",
-      s6_title: "Systems Engineering: Scaling 6× RTX 4090D from 3,710 to 5,328 dec/s",
-      s6_desc: "While enforcing strict deterministic full-GPU state/EMA/optimizer/RNG equality, we lifted 6-GPU throughput by +43.6%, cut update time from 36.3s to 18.6s, and eliminated 23% GPU idle bubbles.",
-      s7_eye: "SECTION 07 · HONEST NEGATIVE RESULTS & OPEN FRONTIERS",
-      s7_title: "Negative Results, Self-Corrections & Remaining Frontiers",
-      s7_desc: "Real progress came just as much from falsifying hypotheses and catching subtle bugs—and those negative results point directly toward the architectural path beyond 90%.",
+      th_gpick: "Live Pick%",
+      th_acts: "Act 1 / 2 / 3%",
+      th_ghold: "In Deck%",
+      th_ghwr: "Win Rate w/ Card",
+      th_tnat: "Train Pick%",
+      th_gap: "Live − Train",
+      th_dadv: "Marginal Value",
+      timeline_title: "How Live Pick Rates Shifted Across the Last 9 Full Benchmarks",
+      s6_eye: "SECTION 06 · 6× RTX 4090D SPEED ENGINEERING",
+      s6_title: "6× RTX 4090D Engineering: 3,710 → 5,328 Decisions/Sec (+43.6%)",
+      s6_desc: "No supercomputer cluster—just one 6× RTX 4090D box running 2.12 billion decisions. Every speedup was verified for bit-for-bit mathematical equivalence.",
+      s7_eye: "SECTION 07 · HONEST LESSONS & THE ROAD TO 90%+",
+      s7_title: "Honest Lessons: Detours That Failed & Two Levers Toward 90%+",
+      s7_desc: "We also document what did not work and the exact remaining bottlenecks so others building StS2 AI can skip our dead ends.",
     },
   };
 
@@ -199,27 +199,28 @@
     document.getElementById("kpi-peak-val").textContent = `${best.wr.toFixed(2)}%`;
     document.getElementById("kpi-peak-sub").textContent =
       STATE.lang === "zh"
-        ? `v${best.v} (${best.wins}/2,000) · 第三幕条件 ${best.a3_cond}% · 最新 v${latest.v} ${latest.wr}%`
-        : `v${best.v} (${best.wins}/2,000) · Act 3 cond ${best.a3_cond}% · Latest v${latest.v} ${latest.wr}%`;
+        ? `${best.wins.toLocaleString()} 胜 / 2,000 局 · 进第三幕后通关率 ${best.a3_cond}% · 最新稳态 ${latest.wr}%`
+        : `${best.wins.toLocaleString()}/2,000 wins · ${best.a3_cond}% Act 3 survival · Latest ${latest.wr}%`;
 
     if (peakMc) {
-      document.getElementById("kpi-gain-val").textContent = `+${peakMc.diff_pp.toFixed(2)} pp`;
+      const netWins = peakMc.gained - peakMc.lost;
+      document.getElementById("kpi-gain-val").textContent = `+${peakMc.diff_pp.toFixed(2)}%`;
       document.getElementById("kpi-gain-sub").textContent =
         STATE.lang === "zh"
-          ? `vs v10861 (${peakMc.wr1}% → ${peakMc.wr2}%) · z=${peakMc.z} · p<10⁻⁶`
-          : `vs v10861 (${peakMc.wr1}% → ${peakMc.wr2}%) · z=${peakMc.z} · p<10⁻⁶`;
+          ? `同 2,000 局净多赢 ${netWins} 局（${peakMc.wr1}% → ${peakMc.wr2}%）· 绝非运气`
+          : `+${netWins} net wins on same 2,000 seeds (${peakMc.wr1}% → ${peakMc.wr2}%)`;
     }
     const decB = (bm.exported_decisions / 1e9).toFixed(2);
     document.getElementById("kpi-scale-val").textContent = `${decB}B`;
     document.getElementById("kpi-scale-sub").textContent =
       STATE.lang === "zh"
-        ? `v${bm.exported_at_version} · 最高 5,328 dec/s (+43.6%) · ${bm.snapshots.length} 次全量评测`
-        : `v${bm.exported_at_version} · up to 5,328 dec/s (+43.6%) · ${bm.snapshots.length} evals`;
+        ? `6× 4090D 最高 5,328 次决策/秒 (+43.6%) · ${bm.snapshots.length} 次全量测试`
+        : `6× 4090D up to 5,328 dec/s (+43.6%) · ${bm.snapshots.length} full tests`;
 
     const btnPeak = document.getElementById("btn-snap-peak");
     const btnLatest = document.getElementById("btn-snap-latest");
-    if (btnPeak && D.greedy.peak) btnPeak.textContent = `${t("snap_peak")} v${D.greedy.peak.v} (${D.greedy.peak.wr}%)`;
-    if (btnLatest && D.greedy.latest) btnLatest.textContent = `${t("snap_latest")} v${D.greedy.latest.v} (${D.greedy.latest.wr}%)`;
+    if (btnPeak && D.greedy.peak) btnPeak.textContent = `${t("snap_peak")} (${D.greedy.peak.wr}%)`;
+    if (btnLatest && D.greedy.latest) btnLatest.textContent = `${t("snap_latest")} (${D.greedy.latest.wr}%)`;
   }
 
   function renderMainChart() {
@@ -242,23 +243,22 @@
     const sy = (y) => pt + (1 - (y - yMin) / (yMax - yMin)) * ph;
 
     let parts = [];
-    // Phase bands
+    const zh = STATE.lang === "zh";
     const bands = [
-      [0, 9452, "#f4f6f8", "Baseline"],
-      [9452, 10862, "#f8f4ed", "Seg A/B"],
-      [10862, 15490, "#ebf5f5", "Step C"],
-      [15490, maxV, "#fdf2eb", "Step D"],
+      [0, 9452, "#f4f6f8", zh ? "阶段 1 · 基础双脑" : "Phase 1 · Baseline"],
+      [9452, 10862, "#f8f4ed", zh ? "80% 瓶颈" : "80% Plateau"],
+      [10862, 15490, "#ebf5f5", zh ? "阶段 2 · 破局改造" : "Phase 2 · Breakthrough"],
+      [15490, maxV, "#fdf2eb", zh ? "阶段 3" : "Phase 3"],
     ];
     bands.forEach(([v0, v1, col, lbl]) => {
       if (v1 <= minV) return;
       const x0 = sx(Math.max(v0, minV)), x1 = sx(v1);
       parts.push(`<rect x="${x0.toFixed(1)}" y="${pt}" width="${Math.max(0, x1 - x0).toFixed(1)}" height="${ph}" fill="${col}"/>`);
-      if (x1 - x0 > 42) {
+      if (x1 - x0 > 46) {
         parts.push(`<text x="${((x0 + x1) / 2).toFixed(1)}" y="${pt + 15}" text-anchor="middle" font-size="11" font-weight="700" fill="#60727e">${lbl}</text>`);
       }
     });
 
-    // Grid
     const yTicks = mode === "a3deaths" ? [0, 50, 100, 150, 200, 250]
       : mode === "acts" ? [70, 75, 80, 85, 90, 95, 100]
       : mode === "ppo" ? [0, 0.2, 0.4, 0.6, 0.8, 1.0]
@@ -269,14 +269,14 @@
       parts.push(`<text x="${pl - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="#60727e">${yv}${yUnit}</text>`);
     });
 
-    // X ticks
+    const totalDecB = D.bpmon1.exported_decisions / 1e9;
     const stepX = mode === "a3deaths" ? 1000 : 2000;
     for (let xv = Math.ceil(minV / stepX) * stepX; xv <= maxV; xv += stepX) {
       const xx = sx(xv);
-      parts.push(`<text x="${xx.toFixed(1)}" y="${pt + ph + 18}" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="#60727e">v${(xv / 1000).toFixed(xv % 1000 ? 1 : 0)}k</text>`);
+      const decLbl = xv === 0 ? "0" : `${((xv / maxV) * totalDecB).toFixed(1)}B`;
+      parts.push(`<text x="${xx.toFixed(1)}" y="${pt + ph + 18}" text-anchor="middle" font-family="var(--mono)" font-size="10.5" fill="#60727e">${decLbl}</text>`);
     }
 
-    // Dividers
     [10862, 15490].forEach((dv) => {
       if (dv > minV) {
         const xx = sx(dv);
@@ -297,9 +297,9 @@
       parts.push(poly(filtered.filter((s) => s.v >= 2500), (s) => sx(s.v), (s) => sy(s.a3_cond), "#c88a2b", 1.8, "5,3"));
       parts.push(poly(filtered, (s) => sx(s.v), (s) => sy(s.wr), "#1e6f78", 2.8));
       legendItems = [
-        ["#1e6f78", STATE.lang === "zh" ? "BPMON1 EMA Greedy 胜率" : "BPMON1 EMA Greedy WR"],
-        ["#c88a2b", STATE.lang === "zh" ? "第三幕条件通关率" : "Act 3 Cond. Clear"],
-        ["#8ba7b0", STATE.lang === "zh" ? "在线采样训练胜率" : "Online Training WR"],
+        ["#1e6f78", zh ? "2,000 局实战胜率（零搜索）" : "2,000-Seed Live Win Rate"],
+        ["#c88a2b", zh ? "进第三幕后通关率" : "Act 3 Survival (given entry)"],
+        ["#8ba7b0", zh ? "训练期胜率（含探索噪声）" : "Training Win Rate (w/ explore)"],
       ];
     } else if (mode === "a3deaths") {
       parts.push(poly(filtered, (s) => sx(s.v), (s) => sy(s.a3_b2), "#b85035", 2.6));
@@ -307,10 +307,10 @@
       parts.push(poly(filtered, (s) => sx(s.v), (s) => sy(s.a1_e), "#c88a2b", 1.8, "4,3"));
       parts.push(poly(filtered, (s) => sx(s.v), (s) => sy(s.a1_b), "#697e8c", 1.6, "2,3"));
       legendItems = [
-        ["#b85035", "Act 3 Boss 2"],
-        ["#1e6f78", "Act 3 Boss 1"],
-        ["#c88a2b", "Act 1 Elite"],
-        ["#697e8c", "Act 1 Boss"],
+        ["#b85035", zh ? "第三幕 Boss 2 阵亡数" : "Act 3 Boss 2 Deaths"],
+        ["#1e6f78", zh ? "第三幕 Boss 1 阵亡数" : "Act 3 Boss 1 Deaths"],
+        ["#c88a2b", zh ? "第一幕精英阵亡数" : "Act 1 Elite Deaths"],
+        ["#697e8c", zh ? "第一幕 Boss 阵亡数" : "Act 1 Boss Deaths"],
       ];
     } else if (mode === "acts") {
       const f2 = filtered.filter((s) => s.v >= 4500);
@@ -318,9 +318,9 @@
       parts.push(poly(f2, (s) => sx(s.v), (s) => sy(s.a1_clear), "#1e6f78", 2.2));
       parts.push(poly(f2, (s) => sx(s.v), (s) => sy(s.a3_cond), "#b85035", 2.5));
       legendItems = [
-        ["#226e45", STATE.lang === "zh" ? "Act 2 条件过关" : "Act 2 Cond."],
-        ["#1e6f78", STATE.lang === "zh" ? "Act 1 过关率" : "Act 1 Clear"],
-        ["#b85035", STATE.lang === "zh" ? "Act 3 条件通关" : "Act 3 Cond."],
+        ["#226e45", zh ? "进第二幕后通关率" : "Act 2 Survival"],
+        ["#1e6f78", zh ? "第一幕通关率" : "Act 1 Clear"],
+        ["#b85035", zh ? "进第三幕后通关率" : "Act 3 Survival"],
       ];
     } else if (mode === "ppo") {
       const trV = tpts.filter((p) => p.p_ent != null && p.c_ent != null);
@@ -329,22 +329,20 @@
       parts.push(poly(trV, (p) => sx(p.v), (p) => sy(p.c_ent), "#1e6f78", 2.3));
       parts.push(poly(trV, (p) => sx(p.v), (p) => sy(p.p_ent), "#b85035", 2.3));
       legendItems = [
-        ["#1e6f78", "C Entropy"],
-        ["#b85035", "P Entropy"],
-        ["#226e45", "C Value EV"],
-        ["#7d99a6", "P Value EV"],
+        ["#1e6f78", zh ? "战斗脑探索度" : "Combat Entropy"],
+        ["#b85035", zh ? "构筑脑探索度" : "Deckbrain Entropy"],
+        ["#226e45", zh ? "战斗胜率预测准度" : "Combat Value Fit"],
+        ["#7d99a6", zh ? "构筑胜率预测准度" : "Deckbrain Value Fit"],
       ];
     }
 
-    // Legend strip at top-left
     let lx = pl + 8;
     legendItems.forEach(([col, lbl]) => {
       parts.push(`<rect x="${lx}" y="8" width="11" height="11" rx="3" fill="${col}"/>`);
       parts.push(`<text x="${lx + 16}" y="18" font-size="11.5" font-weight="650" fill="#2c3f4d">${lbl}</text>`);
-      lx += lbl.length * (STATE.lang === "zh" ? 11.5 : 7.2) + 34;
+      lx += lbl.length * (zh ? 11.5 : 7.0) + 34;
     });
 
-    // Interactive hover points (for snapshot modes)
     if (mode !== "ppo") {
       filtered.forEach((s, idx) => {
         const cy = mode === "winrate" ? sy(s.wr) : mode === "a3deaths" ? sy(s.a3_b2) : sy(s.a3_cond);
@@ -379,39 +377,79 @@
     if (mode !== "ppo") {
       bindTip(".pt-hover", (i) => {
         const s = filtered[i];
-        const decS = s.dec ? `${(s.dec / 1e9).toFixed(2)}B decs` : "";
-        return `<b>v${s.v} (e${s.ep})</b> ${decS}<br/>` +
-          `BPMON1: <b>${s.wr.toFixed(2)}%</b> (${s.wins}/2000) · fl ${s.floor}<br/>` +
-          `Act 1: ${s.a1_clear}% (E:${s.a1_e} B:${s.a1_b})<br/>` +
-          `Act 2: ${s.a2_cond}% (E:${s.a2_e} B:${s.a2_b})<br/>` +
-          `Act 3: ${s.a3_cond}% (B1:${s.a3_b1} B2:${s.a3_b2})`;
+        const decS = s.dec ? `${(s.dec / 1e9).toFixed(2)}B` : "";
+        return zh
+          ? `<b>总胜率 ${s.wr.toFixed(2)}%</b>（${s.wins}/2,000）· 均层 ${s.floor}<br/>` +
+            `第一幕过关：${s.a1_clear}%（精英死 ${s.a1_e} · Boss 死 ${s.a1_b}）<br/>` +
+            `第二幕存活：${s.a2_cond}%（精英死 ${s.a2_e} · Boss 死 ${s.a2_b}）<br/>` +
+            `第三幕存活：${s.a3_cond}%（Boss1 死 ${s.a3_b1} · Boss2 死 ${s.a3_b2}）<br/>` +
+            `<span style="opacity:0.75">快照 #${s.v} ${decS}</span>`
+          : `<b>Win Rate ${s.wr.toFixed(2)}%</b> (${s.wins}/2,000) · Avg floor ${s.floor}<br/>` +
+            `Act 1 Clear: ${s.a1_clear}% (Elite:${s.a1_e} Boss:${s.a1_b})<br/>` +
+            `Act 2 Survival: ${s.a2_cond}% (Elite:${s.a2_e} Boss:${s.a2_b})<br/>` +
+            `Act 3 Survival: ${s.a3_cond}% (B1:${s.a3_b1} B2:${s.a3_b2})<br/>` +
+            `<span style="opacity:0.75">Checkpoint #${s.v} ${decS}</span>`;
       });
     } else {
       bindTip(".pt-ppo", (i) => {
         const p = tpts[i];
-        return `<b>v${p.v} (e${p.ep})</b><br/>` +
-          `Train WR: ${(p.run_win * 100).toFixed(1)}% · Practice: ${(p.practice_win * 100).toFixed(1)}%<br/>` +
-          `C ent: ${p.c_ent} · P ent: ${p.p_ent}<br/>` +
-          `C EV: ${p.c_ev} · P EV: ${p.p_ev}<br/>` +
-          `Deck: ${p.deck} · Potions: ${p.pot} · Smith/Heal: ${p.smith}/${p.heal}`;
+        return zh
+          ? `<b>训练胜率 ${(p.run_win * 100).toFixed(1)}%</b> · 专项练习 ${(p.practice_win * 100).toFixed(1)}%<br/>` +
+            `战斗探索度：${p.c_ent} · 构筑探索度：${p.p_ent}<br/>` +
+            `平均牌组：${p.deck} 张 · 喝药：${p.pot} · 锻造/休息：${p.smith}/${p.heal}`
+          : `<b>Train WR ${(p.run_win * 100).toFixed(1)}%</b> · Practice ${(p.practice_win * 100).toFixed(1)}%<br/>` +
+            `Combat Ent: ${p.c_ent} · Deck Ent: ${p.p_ent}<br/>` +
+            `Avg Deck: ${p.deck} · Potions: ${p.pot} · Smith/Rest: ${p.smith}/${p.heal}`;
       });
     }
+  }
+
+  function friendlyMilestone(m) {
+    const zh = STATE.lang === "zh";
+    const mapZh = {
+      "9732-10861": "80% 瓶颈期继续盲训（几乎没涨）",
+      "10011-10861": "改造前最后几亿步（完全停滞）",
+      "10861-11970": "破局改造初期：首次冲破 82%",
+      "10861-12809": "破局改造 16 小时：站稳 83.5%",
+      "10861-13614": "破局改造中期：击穿 85% 大关",
+      "10861-14411": "历史最高峰值：冲上 87.00%！",
+      "10861-15867": "瓶颈期 → 最新稳态版（85.85%）",
+      "15488-15867": "后期消耗流包微调阶段",
+    };
+    const mapEn = {
+      "9732-10861": "80% Plateau (extra training alone)",
+      "10011-10861": "Pre-Breakthrough Flatline",
+      "10861-11970": "Early Breakthrough: Past 82%",
+      "10861-12809": "16 Hours In: Past 83.5%",
+      "10861-13614": "Mid Breakthrough: Breaking 85%",
+      "10861-14411": "All-Time Peak: 87.00%!",
+      "10861-15867": "Plateau → Latest Steady (85.85%)",
+      "15488-15867": "Late Exhaust-Pack Fine-Tuning",
+    };
+    const k = `${m.v1}-${m.v2}`;
+    return (zh ? mapZh[k] : mapEn[k]) || m.label;
   }
 
   function renderMcNemar() {
     const tbody = document.getElementById("mcnemar-body");
     if (!tbody) return;
+    const zh = STATE.lang === "zh";
     tbody.innerHTML = D.bpmon1.mcnemar.map((m) => {
       const cls = m.diff_pp >= 2.0 ? "pos" : m.diff_pp < 0 ? "neg" : "";
       const pStr = m.p < 0.0001 ? "< 0.0001" : m.p.toFixed(4);
-      const sig = m.p < 0.01 ? `<span class="badge good">p ${pStr}</span>` : m.p < 0.05 ? `<span class="badge uncommon">p ${pStr}</span>` : `<span class="badge">p ${pStr}</span>`;
+      const badgeTxt = m.p < 0.001
+        ? (zh ? `极显著 (p ${pStr})` : `Very strong (p ${pStr})`)
+        : m.p < 0.05
+        ? (zh ? `显著 (p ${pStr})` : `Significant (p ${pStr})`)
+        : (zh ? `无显著差异` : `Noise (p ${pStr})`);
+      const sig = m.p < 0.01 ? `<span class="badge good">${badgeTxt}</span>` : m.p < 0.05 ? `<span class="badge uncommon">${badgeTxt}</span>` : `<span class="badge">${badgeTxt}</span>`;
       return `<tr>
-        <td><strong>${m.label}</strong></td>
-        <td class="num">v${m.v1} (${m.wr1.toFixed(2)}%)</td>
-        <td class="num">v${m.v2} (${m.wr2.toFixed(2)}%)</td>
-        <td class="num ${cls}">${m.diff_pp >= 0 ? "+" : ""}${m.diff_pp.toFixed(2)} pp</td>
+        <td><strong>${friendlyMilestone(m)}</strong></td>
+        <td class="num">${m.wr1.toFixed(2)}%</td>
+        <td class="num">${m.wr2.toFixed(2)}%</td>
+        <td class="num ${cls}">${m.diff_pp >= 0 ? "+" : ""}${m.diff_pp.toFixed(2)}%</td>
         <td class="num">+${m.gained} / -${m.lost}</td>
-        <td class="num"><code>z=${m.z >= 0 ? "+" : ""}${m.z.toFixed(2)}</code> ${sig}</td>
+        <td class="num">${sig}</td>
       </tr>`;
     }).join("");
   }
@@ -428,8 +466,8 @@
     const metaEl = document.getElementById("card-snap-meta");
     if (metaEl) {
       metaEl.textContent = STATE.lang === "zh"
-        ? `当前查看：v${src.v} EMA Greedy（${src.wr}% · ${src.slates.toLocaleString()} 次选牌）对照同窗训练（${src.train_games.toLocaleString()} 局 · ${src.train_wr}%）`
-        : `Viewing: v${src.v} EMA Greedy (${src.wr}% · ${src.slates.toLocaleString()} slates) vs matched training (${src.train_games.toLocaleString()} games · ${src.train_wr}%)`;
+        ? `当前查看：${STATE.cardSnap === "peak" ? "历史峰值版" : "最新稳态版"}（2,000 局实战胜率 ${src.wr}% · 统计 ${src.slates.toLocaleString()} 次选牌界面），对照同期训练对局（${src.train_games.toLocaleString()} 局）`
+        : `Viewing: ${STATE.cardSnap === "peak" ? "Peak Model" : "Latest Model"} (${src.wr}% across ${src.slates.toLocaleString()} live draft screens) vs. ${src.train_games.toLocaleString()} training runs`;
     }
 
     let rows = src.cards.map((c) => ({
@@ -438,7 +476,6 @@
       a1_a3: +(c.a1 - c.a3).toFixed(1),
     }));
 
-    // Filter
     if (STATE.cardRarity !== "ALL") rows = rows.filter((r) => r.rarity === STATE.cardRarity);
     if (STATE.cardFilter === "core") rows = rows.filter((r) => r.g_pr >= 50);
     else if (STATE.cardFilter === "a1") rows = rows.filter((r) => r.a1 - r.a3 >= 20);
@@ -450,7 +487,6 @@
     const q = STATE.cardSearch.trim().toLowerCase();
     if (q) rows = rows.filter((r) => r.key.toLowerCase().includes(q) || (r.name || "").toLowerCase().includes(q));
 
-    // Sort
     const { key, dir } = STATE.cardSort;
     rows.sort((a, b) => {
       const av = a[key] ?? -9999, bv = b[key] ?? -9999;
@@ -478,7 +514,7 @@
         <td class="num">${r.g_hr.toFixed(1)}%</td>
         <td class="num ${hwrCls}">${r.g_hwr != null ? `${r.g_hwr.toFixed(1)}%` : "—"} <span style="font-size:11px;color:var(--muted)">(${r.g_held})</span></td>
         <td class="num">${r.t_nat != null ? `${r.t_nat.toFixed(1)}%` : "—"}</td>
-        <td class="num ${gapCls}">${r.gap >= 0 ? "+" : ""}${r.gap.toFixed(1)} pp</td>
+        <td class="num ${gapCls}">${r.gap >= 0 ? "+" : ""}${r.gap.toFixed(1)}%</td>
         <td class="num" style="font-family:var(--mono);font-size:12px">${daStr}</td>
       </tr>`;
     }).join("");
@@ -490,7 +526,7 @@
     if (!el || !D.greedy.timeline || !D.greedy.timeline.length) return;
     const tl = D.greedy.timeline;
     const track = ["BARRICADE", "FEEL_NO_PAIN", "BURNING_PACT", "TRUE_GRIT", "DRUM_OF_BATTLE", "NOT_YET", "FORGOTTEN_RITUAL", "PACTS_END", "DARK_EMBRACE"];
-    const head = `<tr><th>${t("th_card")}</th>` + tl.map((x) => `<th class="num">v${x.v}<br/><span style="font-weight:500;color:var(--muted);font-size:11px">${x.wr}%</span></th>`).join("") + `</tr>`;
+    const head = `<tr><th>${t("th_card")}</th>` + tl.map((x, idx) => `<th class="num">#${idx + 1}<br/><span style="font-weight:500;color:var(--muted);font-size:11px">${x.wr}%</span></th>`).join("") + `</tr>`;
     const body = track.map((ck) => {
       const cells = tl.map((x) => {
         const c = x.cards[ck];
@@ -503,7 +539,6 @@
     el.innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
   }
 
-  // Wire up controls
   document.querySelectorAll(".lang-toggle button").forEach((btn) => {
     btn.addEventListener("click", () => {
       STATE.lang = btn.getAttribute("data-lang");
