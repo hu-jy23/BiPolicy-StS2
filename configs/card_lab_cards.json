@@ -1,0 +1,259 @@
+{
+ "_note": [
+  "Card list for the card lab (python/bprl/card_lab.py). Edit by hand; the actor reads it at start-up,",
+  "so a change takes effect at the next restart. Keys are catalog card keys without the CARD. prefix.",
+  "'enabled': false keeps a card in the file but out of the lab.",
+  "'act_weights': probability of injecting at the opening of act 1 / 2 / 3 under schedule 'offer_dist'.",
+  "Refreshed 2026-12-07 from the five newest training windows (121,836 games, v8073-v9183): the values",
+  "are each card's own measured reward-offer distribution over that period.",
+  "'rarity' and 'type' are copies of the catalog, used by the 'rarity_gate' schedule; the actor",
+  "checks them against the catalog at start-up and fails loudly if they disagree.",
+  "'natural_pick_rate' is for reference only (share of offers taken over the same window, lab games",
+  "excluded, so it is what the policy does on its own).",
+  "2026-12-07 second revision, measured over 107,995 natural games of segment B:",
+  "disabled BARRICADE (0.2% -> 19.2%, learned, advantage now about zero) and WHIRLWIND (owner: the card is weak).",
+  "'enabled': false keeps the measured act_weights for a later revision rather than losing them.",
+  "Note on reading these numbers: the per-card Monte-Carlo advantage is NOT yet usable for ranking. Pooled over",
+  "the whole of segment B only JUGGLING and TRUE_GRIT have intervals excluding zero; a 0.2% card has about 60",
+  "picks and an interval of +-0.3. Select on pick rate, on play-in-hand rate, and on the owner's judgement.",
+  "2026-12-08 (step D): ten cards retired, see each disabled_reason. 'packs' adds deck packs: card_lab.pack_share of lab games get card_lab.pack_size cards drawn uniformly from one pack instead of a single card, because one payoff card with no engine around it teaches the opposite of the intended lesson."
+ ],
+ "cards": {
+  "DARK_EMBRACE": {
+   "enabled": true,
+   "rarity": "Rare",
+   "type": "Power",
+   "act_weights": [
+    0.478,
+    0.439,
+    0.083
+   ],
+   "natural_pick_rate": 0.0015
+  },
+  "PACTS_END": {
+   "enabled": false,
+   "rarity": "Rare",
+   "type": "Attack",
+   "act_weights": [
+    0.484,
+    0.437,
+    0.079
+   ],
+   "natural_pick_rate": 0.0042,
+   "disabled_reason": "graduated: natural rate 6.5%, dAdv back to about zero (+0.018 +- 0.056)"
+  },
+  "FORGOTTEN_RITUAL": {
+   "enabled": true,
+   "rarity": "Uncommon",
+   "type": "Skill",
+   "act_weights": [
+    0.44,
+    0.306,
+    0.255
+   ],
+   "natural_pick_rate": 0.0051
+  },
+  "BREAKTHROUGH": {
+   "enabled": false,
+   "rarity": "Common",
+   "type": "Attack",
+   "act_weights": [
+    0.44,
+    0.304,
+    0.256
+   ],
+   "natural_pick_rate": 0.0054,
+   "disabled_reason": "dAdv -0.091 +- 0.023; 4 sigma negative"
+  },
+  "WHIRLWIND": {
+   "enabled": false,
+   "rarity": "Uncommon",
+   "type": "Attack",
+   "act_weights": [
+    0.441,
+    0.306,
+    0.252
+   ],
+   "natural_pick_rate": 0.0068,
+   "disabled_reason": "the owner judges the card simply weak, so exploring it buys nothing"
+  },
+  "ONE_TWO_PUNCH": {
+   "enabled": false,
+   "rarity": "Rare",
+   "type": "Skill",
+   "act_weights": [
+    0.485,
+    0.435,
+    0.08
+   ],
+   "natural_pick_rate": 0.0139,
+   "disabled_reason": "dAdv -0.241 +- 0.053 over 40k offers; 4.5 sigma negative"
+  },
+  "ARMAMENTS": {
+   "enabled": true,
+   "rarity": "Common",
+   "type": "Skill",
+   "act_weights": [
+    0.437,
+    0.305,
+    0.258
+   ],
+   "natural_pick_rate": 0.0228
+  },
+  "TRUE_GRIT": {
+   "enabled": false,
+   "rarity": "Common",
+   "type": "Skill",
+   "act_weights": [
+    0.436,
+    0.303,
+    0.261
+   ],
+   "natural_pick_rate": 0.025,
+   "disabled_reason": "graduated and then refused: natural rate 9.0%, above the 6% target, dAdv -0.054"
+  },
+  "HOWL_FROM_BEYOND": {
+   "enabled": true,
+   "rarity": "Uncommon",
+   "type": "Attack",
+   "act_weights": [
+    0.439,
+    0.308,
+    0.253
+   ],
+   "natural_pick_rate": 0.0258
+  },
+  "CINDER": {
+   "enabled": false,
+   "rarity": "Common",
+   "type": "Attack",
+   "act_weights": [
+    0.44,
+    0.305,
+    0.254
+   ],
+   "natural_pick_rate": 0.028,
+   "disabled_reason": "dAdv -0.092 +- 0.024 over 140k offers; 4 sigma negative"
+  },
+  "BARRICADE": {
+   "enabled": false,
+   "rarity": "Rare",
+   "type": "Power",
+   "act_weights": [
+    0.48,
+    0.441,
+    0.079
+   ],
+   "natural_pick_rate": 0.029,
+   "disabled_reason": "graduated: 0.2% -> 19.2%, and its pick-versus-pass advantage is now about zero"
+  },
+  "BLOOD_WALL": {
+   "enabled": false,
+   "rarity": "Common",
+   "type": "Skill",
+   "act_weights": [
+    0.438,
+    0.303,
+    0.259
+   ],
+   "natural_pick_rate": 0.0304,
+   "disabled_reason": "dAdv -0.097 +- 0.020; 5 sigma negative, and C plays it least of any card (6.9%)"
+  },
+  "HEMOKINESIS": {
+   "enabled": false,
+   "rarity": "Uncommon",
+   "type": "Attack",
+   "act_weights": [
+    0.443,
+    0.305,
+    0.252
+   ],
+   "natural_pick_rate": 0.0312,
+   "disabled_reason": "dAdv -0.119 +- 0.051; the floor lifted it to 3.9% and the advantage went from +0.060 to clearly negative once the sample stopped being selection-biased"
+  },
+  "HELLRAISER": {
+   "enabled": false,
+   "rarity": "Rare",
+   "type": "Power",
+   "act_weights": [
+    0.482,
+    0.437,
+    0.081
+   ],
+   "natural_pick_rate": 0.0329,
+   "disabled_reason": "dAdv -0.083; P's own probability fell 1.47% -> 1.11% under the floor"
+  },
+  "INFERNO": {
+   "enabled": false,
+   "rarity": "Uncommon",
+   "type": "Power",
+   "act_weights": [
+    0.416,
+    0.313,
+    0.271
+   ],
+   "natural_pick_rate": 0.0371,
+   "disabled_reason": "dAdv -0.095; P's own probability fell 6.04% -> 5.89% under the floor"
+  },
+  "DRUM_OF_BATTLE": {
+   "enabled": false,
+   "rarity": "Uncommon",
+   "type": "Skill",
+   "act_weights": [
+    0.443,
+    0.301,
+    0.256
+   ],
+   "natural_pick_rate": 0.0371,
+   "disabled_reason": "graduated: natural rate 6.6%, above the 6% target (kept in the exhaust pack)"
+  },
+  "RUPTURE": {
+   "enabled": true,
+   "rarity": "Uncommon",
+   "type": "Power",
+   "act_weights": [
+    0.417,
+    0.308,
+    0.275
+   ],
+   "natural_pick_rate": 0.0528
+  }
+ },
+ "packs": {
+  "exhaust": {
+   "enabled": true,
+   "acts": [
+    1,
+    2
+   ],
+   "cards": [
+    "DARK_EMBRACE",
+    "STOKE",
+    "FORGOTTEN_RITUAL",
+    "DRUM_OF_BATTLE",
+    "TRUE_GRIT",
+    "HAVOC",
+    "TREMBLE",
+    "ASHEN_STRIKE",
+    "BURNING_PACT",
+    "FEEL_NO_PAIN",
+    "EVIL_EYE",
+    "BRAND",
+    "OFFERING"
+   ],
+   "holdout": [
+    "NOT_YET"
+   ],
+   "_why": [
+    "The owner's own 13-card exhaust list, unchanged (2026-12-08). Each lab game that gets",
+    "a pack draws card_lab.pack_size of them uniformly, at the opening of act 1 or act 2.",
+    "An earlier revision of this file claimed the membership came from the engine's own",
+    "'Exhaust' keyword. It did not: only 3 of those 11 cards carried the keyword, the rest",
+    "were hand-picked, and the list quietly differed from the owner's. This one does not.",
+    "holdout: NOT_YET is validated and then never injected. If its natural pick rate rises",
+    "along with the injected cards, the mechanic generalised rather than the gift being",
+    "memorised. It is the sharpest control available: dAdv +0.074 at a 4.0% pick rate."
+   ]
+  }
+ }
+}

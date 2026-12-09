@@ -1,0 +1,71 @@
+{
+  "hosts": "./configs/hosts.example.json",
+  "layout": {
+    "learner": {
+      "host": "cluster4090",
+      "gpu": 0,
+      "numa": 0,
+      "threads": 4
+    },
+    "local_actor": {
+      "groups": [
+        {
+          "gpu": 1,
+          "numa": 0,
+          "actors": 2,
+          "envs_per_actor": 12,
+          "threads": 1
+        },
+        {
+          "gpu": 2,
+          "numa": 0,
+          "actors": 2,
+          "envs_per_actor": 12,
+          "threads": 1
+        },
+        {
+          "gpu": 3,
+          "numa": 0,
+          "actors": 2,
+          "envs_per_actor": 12,
+          "threads": 1
+        },
+        {
+          "gpu": 4,
+          "numa": 1,
+          "actors": 2,
+          "envs_per_actor": 12,
+          "threads": 1
+        },
+        {
+          "gpu": 5,
+          "numa": 1,
+          "actors": 2,
+          "envs_per_actor": 12,
+          "threads": 1
+        },
+        {
+          "gpu": 6,
+          "numa": 1,
+          "actors": 2,
+          "envs_per_actor": 12,
+          "threads": 1
+        },
+        {
+          "gpu": 7,
+          "numa": 1,
+          "actors": 2,
+          "envs_per_actor": 12,
+          "threads": 1
+        }
+      ]
+    }
+  },
+  "run_dir": "./runs/bipolicy-ironclad",
+  "training": {},
+  "retention": {
+    "checkpoint_minutes": 30,
+    "snapshot_minutes": 120,
+    "keep_checkpoints": 3
+  }
+}

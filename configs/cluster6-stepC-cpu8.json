@@ -1,0 +1,212 @@
+{
+  "hosts": "./configs/hosts.example.json",
+  "layout": {
+    "learner": {
+      "host": "cluster6",
+      "gpu": 0,
+      "numa": 0,
+      "threads": 4
+    },
+    "local_actor": {
+      "groups": [
+        {
+          "gpu": 1,
+          "numa": 0,
+          "actors": 6,
+          "envs_per_actor": 8,
+          "threads": 1
+        },
+        {
+          "gpu": 2,
+          "numa": 1,
+          "actors": 6,
+          "envs_per_actor": 8,
+          "threads": 1
+        },
+        {
+          "gpu": 3,
+          "numa": 1,
+          "actors": 6,
+          "envs_per_actor": 8,
+          "threads": 1
+        },
+        {
+          "gpu": 4,
+          "numa": 1,
+          "actors": 6,
+          "envs_per_actor": 8,
+          "threads": 1
+        },
+        {
+          "gpu": 5,
+          "numa": 1,
+          "actors": 6,
+          "envs_per_actor": 8,
+          "threads": 1
+        },
+        {
+          "device": "cpu",
+          "numa": 0,
+          "cpus": [
+            24,
+            25
+          ],
+          "actors": 1,
+          "envs_per_actor": 4,
+          "threads": 1
+        },
+        {
+          "device": "cpu",
+          "numa": 0,
+          "cpus": [
+            26,
+            27
+          ],
+          "actors": 1,
+          "envs_per_actor": 4,
+          "threads": 1
+        },
+        {
+          "device": "cpu",
+          "numa": 0,
+          "cpus": [
+            28,
+            29
+          ],
+          "actors": 1,
+          "envs_per_actor": 4,
+          "threads": 1
+        },
+        {
+          "device": "cpu",
+          "numa": 0,
+          "cpus": [
+            30,
+            31
+          ],
+          "actors": 1,
+          "envs_per_actor": 4,
+          "threads": 1
+        },
+        {
+          "device": "cpu",
+          "numa": 0,
+          "cpus": [
+            32,
+            33
+          ],
+          "actors": 1,
+          "envs_per_actor": 4,
+          "threads": 1
+        },
+        {
+          "device": "cpu",
+          "numa": 0,
+          "cpus": [
+            34,
+            35
+          ],
+          "actors": 1,
+          "envs_per_actor": 4,
+          "threads": 1
+        },
+        {
+          "device": "cpu",
+          "numa": 0,
+          "cpus": [
+            36,
+            37
+          ],
+          "actors": 1,
+          "envs_per_actor": 4,
+          "threads": 1
+        },
+        {
+          "device": "cpu",
+          "numa": 0,
+          "cpus": [
+            38,
+            39
+          ],
+          "actors": 1,
+          "envs_per_actor": 4,
+          "threads": 1
+        }
+      ]
+    }
+  },
+  "run_dir": "./runs/bipolicy-ironclad",
+  "training": {
+    "intake_rows": 98304,
+    "intake_bytes": 1610612736,
+    "intake_queue_items": 64,
+    "learner_compile": true,
+    "learner_direct_flash": true,
+    "learner_flash_encoder_compile": false,
+    "boss_act_probs": [
+      0.265,
+      0.239,
+      0.496
+    ],
+    "card_lab": {
+      "mode": "inject",
+      "schedule": "rarity_gate",
+      "fraction": 0.08,
+      "latest_act": 2
+    },
+    "decoupled_ppo": true,
+    "behaviour_clip": 2.0,
+    "combat_temperature": 1.0,
+    "planner_temperature": 1.0,
+    "planner_temperature_schedule": [
+      [
+        10862,
+        1.0
+      ],
+      [
+        12500,
+        0.9
+      ]
+    ],
+    "card_explore": {
+      "mode": "on",
+      "target_rate": 0.06,
+      "cap": 100.0,
+      "window_slates": 1000,
+      "min_slates": 50
+    },
+    "act_fractions": [
+      0.1202,
+      0.1167,
+      0.0932
+    ],
+    "act3_chain_cut": false,
+    "act3_boss1_shift_schedule": [
+      [
+        10862,
+        0.0
+      ],
+      [
+        13000,
+        1.0
+      ]
+    ],
+    "act_elite_shares": [
+      0.663,
+      0.768,
+      0.606
+    ]
+  },
+  "performance": {
+    "prepare_workers": 1,
+    "transfer_overlap": true,
+    "actor_reuse": true,
+    "actor_indices": true,
+    "actor_defer_outputs": true
+  },
+  "retention": {
+    "checkpoint_minutes": 30,
+    "snapshot_minutes": 120,
+    "keep_checkpoints": 3
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "hosts": "./configs/hosts.example.json",
+  "layout": {
+    "learner": {
+      "host": "cluster6",
+      "gpu": 0,
+      "numa": 0,
+      "threads": 4
+    },
+    "local_actor": {
+      "groups": [
+        {
+          "gpu": 1,
+          "numa": 0,
+          "actors": 6,
+          "envs_per_actor": 8,
+          "threads": 1
+        },
+        {
+          "gpu": 2,
+          "numa": 1,
+          "actors": 6,
+          "envs_per_actor": 8,
+          "threads": 1
+        },
+        {
+          "gpu": 3,
+          "numa": 1,
+          "actors": 6,
+          "envs_per_actor": 8,
+          "threads": 1
+        },
+        {
+          "gpu": 4,
+          "numa": 1,
+          "actors": 6,
+          "envs_per_actor": 8,
+          "threads": 1
+        },
+        {
+          "gpu": 5,
+          "numa": 1,
+          "actors": 6,
+          "envs_per_actor": 8,
+          "threads": 1
+        }
+      ]
+    }
+  },
+  "run_dir": "./runs/bipolicy-ironclad",
+  "training": {
+    "intake_rows": 98304,
+    "intake_bytes": 1610612736,
+    "intake_queue_items": 64,
+    "learner_compile": true,
+    "learner_direct_flash": true,
+    "learner_flash_encoder_compile": false,
+    "boss_act_probs": [
+      0.3,
+      0.3,
+      0.4
+    ],
+    "card_lab": {
+      "mode": "inject",
+      "schedule": "rarity_gate",
+      "fraction": 0.08
+    }
+  },
+  "performance": {
+    "prepare_workers": 1,
+    "transfer_overlap": true,
+    "actor_reuse": true,
+    "actor_indices": true,
+    "actor_defer_outputs": true
+  },
+  "retention": {
+    "checkpoint_minutes": 30,
+    "snapshot_minutes": 120,
+    "keep_checkpoints": 3
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "checkpoint": "v0000009732-e00004.pt",
+  "bpmon1_win_rate": 79.55,
+  "bpmon1_wins": 1591,
+  "bpmon1_games": 2000,
+  "act3_double_boss": {
+    "replay_games": 435,
+    "exact_match": "435/435",
+    "cohorts": {
+      "win": 200,
+      "boss2_loss": 191,
+      "boss1_loss": 44
+    },
+    "boss1_metrics": {
+      "win_hp_loss_mean": 24.4,
+      "win_hp_loss_median": 20,
+      "loss_hp_loss_mean": 48.3,
+      "loss_hp_loss_median": 49,
+      "loss_ge40_hp_pct": 67.0,
+      "win_potions_drunk_b1": 0.32,
+      "win_drain_all_b1_pct": 1.0,
+      "win_potions_drunk_b2": 2.17,
+      "win_use_b2_pct": 92.3,
+      "loss_potions_drunk_b1": 1.23,
+      "loss_b2_entry_hp": 39.4,
+      "loss_b2_entry_hp_pct": 43.0,
+      "loss_b2_entry_potions": 1.71,
+      "loss_b2_empty_potion_pct": 16.8
+    },
+    "value_calibration": [
+      {"stage": "V_P (Pre-B1 MAP)", "win": 4.647, "loss": 3.452, "auc": 0.8768},
+      {"stage": "V_C (B1 Turn 1)", "win": 5.125, "loss": 3.674, "auc": 0.8951},
+      {"stage": "V_P (Post-B1 REWARDS)", "win": 3.264, "loss": 1.523, "auc": 0.9433},
+      {"stage": "V_P (Between B1 & B2 MAP)", "win": 3.348, "loss": 1.566, "auc": 0.9439},
+      {"stage": "V_C (B2 Turn 1)", "win": 3.833, "loss": 1.750, "auc": 0.9647}
+    ],
+    "rerolls": [
+      {"setting": "Boss 2 Entry (Greedy C)", "snaps": 40, "trials_per_snap": 8, "mean_wr": 45.0, "doomed_0_8": 27.5, "ge_50_pct": 52.5},
+      {"setting": "Boss 2 Entry (Sampled C T=1)", "snaps": 40, "trials_per_snap": 8, "mean_wr": 45.6, "doomed_0_8": 22.5, "ge_50_pct": 52.5},
+      {"setting": "Boss 1->2 Chain (Greedy C)", "snaps": 40, "trials_per_snap": 8, "mean_wr": 56.9, "doomed_0_8": 12.5, "ge_50_pct": 65.0}
+    ],
+    "reward_conservation": {
+      "floor_total": 0.98,
+      "act1_boss": 0.1,
+      "act2_boss": 0.5,
+      "act3_boss1_before": 1.5,
+      "act3_boss2_victory_before": 4.0,
+      "act3_boss1_after": 0.0,
+      "act3_boss2_victory_after": 5.5,
+      "conserved_total": 7.08,
+      "hl_gauss_range": [-2.5, 8.0]
+    }
+  },
+  "act1_losses": {
+    "replay_games": 304,
+    "exact_match": "304/304",
+    "cohorts": {"elite_loss": 37, "boss_loss": 64, "monster_loss": 3, "survivor_control": 200},
+    "rerolls": [
+      {"setting": "Act 1 Elite Losses (Greedy C)", "snaps": 37, "trials_per_snap": 8, "mean_wr": 76.0, "doomed_0_8": 2.7, "ge_50_pct": 86.5},
+      {"setting": "Act 1 Elite Losses (Sampled C)", "snaps": 37, "trials_per_snap": 8, "mean_wr": 75.3, "doomed_0_8": 0.0, "ge_50_pct": 83.8},
+      {"setting": "Act 1 Boss Losses (Greedy C)", "snaps": 64, "trials_per_snap": 8, "mean_wr": 76.4, "doomed_0_8": 3.1, "ge_50_pct": 82.8},
+      {"setting": "Act 1 Boss Losses (Sampled C)", "snaps": 64, "trials_per_snap": 8, "mean_wr": 77.3, "doomed_0_8": 1.6, "ge_50_pct": 89.1}
+    ],
+    "elite_anatomy": {
+      "loss_entry_hp": 45.7,
+      "loss_entry_hp_pct": 55.7,
+      "surv_entry_hp": 60.9,
+      "surv_entry_hp_pct": 74.5,
+      "loss_empty_potion_pct": 29.7,
+      "surv_empty_potion_pct": 11.9,
+      "locked_single_path_pct": 73.0,
+      "locked_single_path_n": 27,
+      "had_safe_alt_pct": 27.0,
+      "had_safe_alt_n": 10,
+      "below_50_hp_pct": 45.9,
+      "pre_stepc_train_share_pct": 2.0
+    },
+    "boss_anatomy": {
+      "loss_entry_hp": 59.3,
+      "win_entry_hp": 60.6,
+      "loss_turns": 10.3,
+      "win_turns": 8.5,
+      "loss_rests": 1.72,
+      "win_rests": 1.07,
+      "loss_smiths": 1.73,
+      "win_smiths": 2.18,
+      "loss_empty_potion_pct": 10.9,
+      "win_empty_potion_pct": 2.0
+    }
+  },
+  "offering_case_study_v13878": {
+    "total_offers": 611,
+    "picked": 530,
+    "pick_rate": 86.74,
+    "non_boss_offers": 93,
+    "non_boss_picked": 92,
+    "non_boss_pick_rate": 98.92,
+    "all_rare_passed": 80,
+    "all_rare_total": 518,
+    "skips": 0,
+    "wr_when_picked": 92.26,
+    "wr_when_passed": 95.06,
+    "top_beaten_by": [
+      {"card": "DEMON_FORM", "count": 22},
+      {"card": "STOKE", "count": 22},
+      {"card": "DOMINATE", "count": 8},
+      {"card": "AGGRESSION", "count": 7},
+      {"card": "PYRE", "count": 7},
+      {"card": "BARRICADE", "count": 5},
+      {"card": "CRIMSON_MANTLE", "count": 3}
+    ]
+  },
+  "infra_progression": [
+    {"stage": "Initial 68h Baseline (30 GPU Actors)", "dps": 3710, "update_s": 36.3, "queue_wait_pct": null, "note": "Before actor reuse & overlap optimizations"},
+    {"stage": "Actor Reuse + Indices + Overlap (T009/T011)", "dps": 4845, "update_s": 21.2, "queue_wait_pct": 9.1, "note": "C+P encoder reuse, precomputed indices, transfer overlap"},
+    {"stage": "Hybrid 30 GPU + 8 NUMA-Pinned CPU Actors", "dps": 5105, "update_s": 19.7, "queue_wait_pct": null, "note": "+6.66% paired gain on v10862 (4,959 -> 5,289 dec/s)"},
+    {"stage": "Step D Backpressure Regression (pre-fix)", "dps": 4353, "update_s": 24.5, "queue_wait_pct": 20.3, "note": "22-23% GPU 1-5 idle bubbles from Learner collation stall"},
+    {"stage": "Canonical Feature Cache + 1ms Handoff (Final)", "dps": 5328, "update_s": 18.6, "queue_wait_pct": 0.8, "note": "+22.4% recovery, 94-96% GPU 1-5 util, deterministic GPU equality verified"}
+  ]
+}

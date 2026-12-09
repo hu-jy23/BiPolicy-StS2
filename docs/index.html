@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BiPolicy-StS2 · Decoupled Combat &amp; Planning RL for Slay the Spire 2</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><span class="brand-dot"></span>BiPolicy-StS2</a>
+    <nav class="topnav">
+      <a href="#results" data-i18n="nav_results">评测曲线</a>
+      <a href="#architecture" data-i18n="nav_arch">双网架构</a>
+      <a href="#anatomy" data-i18n="nav_anatomy">反事实解剖</a>
+      <a href="#recipe" data-i18n="nav_recipe">训练配方</a>
+      <a href="#cards" data-i18n="nav_cards">贪心卡牌库</a>
+      <a href="#infra" data-i18n="nav_infra">六卡工程</a>
+      <a href="#frontiers" data-i18n="nav_limits">反思与边界</a>
+    </nav>
+    <div class="lang-toggle" role="group" aria-label="Language toggle">
+      <button type="button" data-lang="zh" class="active">中文</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="eyebrow">SLAY THE SPIRE 2 · IRONCLAD ASCENSION 10 · DOUBLE-POLICY RL (ZERO SEARCH)</div>
+    <h1 data-i18n="hero_title">BiPolicy：面向《杀戮尖塔 2》的战斗-规划解耦双策略强化学习</h1>
+    <p class="hero-sub" data-i18n="hero_sub">在不依赖任何树搜索（零 MCTS / 零前瞻）的纯神经网络策略下，将铁甲战士进阶 10（A10）在 2,000 固定种子基准（BPMON1）上的胜率从 79.5% 平台期推升至 87.00% 峰值（近 7 窗稳态 ~85.9%），第三幕双 Boss 条件通关率突破 93.6%。</p>
+
+    <div class="pill-row">
+      <a class="btn primary" href="#recipe" data-i18n="btn_recipe">查看 Step A→D 完整配方</a>
+      <a class="btn teal" href="#cards" data-i18n="btn_cards">探索 87% 胜率铁甲卡牌库</a>
+      <a class="btn" href="https://github.com/hu-jy23/BiPolicy-StS2" target="_blank" rel="noopener">GitHub Repo</a>
+      <a class="btn" href="data/bpmon1_curve.json" data-i18n="btn_data">原始数据 JSON</a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label" data-i18n="kpi1_lbl">BPMON1 峰值胜率 (2,000 固定种子)</div>
+        <div class="kpi-val teal" id="kpi-peak-val">87.00%</div>
+        <div class="kpi-sub" id="kpi-peak-sub">v14411 (1,740/2,000) · 第三幕条件 93.60%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" data-i18n="kpi2_lbl">Step C+D 净增益 (配对 McNemar)</div>
+        <div class="kpi-val green" id="kpi-gain-val">+6.85 pp</div>
+        <div class="kpi-sub" id="kpi-gain-sub">vs v10861 (80.15% → 87.00%) · p &lt; 10⁻⁶</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" data-i18n="kpi3_lbl">训练规模与 6×4090D 有效吞吐</div>
+        <div class="kpi-val rust" id="kpi-scale-val">2.12B</div>
+        <div class="kpi-sub" id="kpi-scale-sub">5,328 dec/s (+43.6%) · 73 次全量评测</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label" data-i18n="kpi4_lbl">纯策略推理（零搜索）</div>
+        <div class="kpi-val" data-i18n="kpi4_val">双网 6L×256</div>
+        <div class="kpi-sub" data-i18n="kpi4_sub">C（战斗）+ P（局外规划）完全解耦，单次前向毫秒级决策</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <!-- SECTION 1: TRAJECTORY -->
+  <section class="card" id="results">
+    <span class="sec-eyebrow" data-i18n="s1_eye">SECTION 01 · FULL EVALUATION &amp; TRAINING TRAJECTORY</span>
+    <h2 data-i18n="s1_title">全周期曲线：从 79.5% 平台期到 87.00% 峰值</h2>
+    <p data-i18n="s1_desc">基于 2,000 颗固定种子（BPMON1，EMA 权重贪心评估）全程跟踪。</p>
+
+    <div class="tab-bar" id="chart-tabs">
+      <button type="button" class="tab-btn active" data-mode="winrate" data-i18n="tab_wr">总胜率 &amp; 训练鸿沟</button>
+      <button type="button" class="tab-btn" data-mode="a3deaths" data-i18n="tab_a3">第三幕双 Boss 死亡崩塌</button>
+      <button type="button" class="tab-btn" data-mode="acts" data-i18n="tab_acts">分幕条件通关率</button>
+      <button type="button" class="tab-btn" data-mode="ppo" data-i18n="tab_ppo">PPO 熵与局内行为</button>
+    </div>
+
+    <div class="chart-stage">
+      <div id="main-chart-svg"></div>
+      <div id="main-chart-tip" class="tooltip"></div>
+    </div>
+
+    <h3 data-i18n="mcnemar_title">关键里程碑配对 McNemar 统计检验（同 2,000 固定种子）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="th_milestone">阶段对比</th>
+            <th class="num" data-i18n="th_before">起点</th>
+            <th class="num" data-i18n="th_after">终点</th>
+            <th class="num" data-i18n="th_diff">净增量</th>
+            <th class="num" data-i18n="th_flips">翻转 (+胜/-负)</th>
+            <th class="num" data-i18n="th_zp">z / p 值</th>
+          </tr>
+        </thead>
+        <tbody id="mcnemar-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ARCHITECTURE -->
+  <section class="card" id="architecture">
+    <span class="sec-eyebrow" data-i18n="s2_eye">SECTION 02 · ARCHITECTURE &amp; REPRESENTATION</span>
+    <h2 data-i18n="s2_title">为什么选择 Double-Policy（BiPolicy）架构？</h2>
+    <p data-i18n="s2_desc">BiPolicy 将战斗微操（C）与局外规划（P）解耦为两套独立的 Entity Transformer。</p>
+
+    <img class="figure-svg" src="assets/fig3_bipolicy_architecture.svg" alt="BiPolicy Architecture Diagram" />
+
+    <div class="table-wrap" style="margin-top:18px;">
+      <table>
+        <thead>
+          <tr>
+            <th><span class="lang-zh">维度</span><span class="lang-en">Dimension</span></th>
+            <th>BiPolicy (Ours)</th>
+            <th>AlphaDefect (Single-Net Base)</th>
+            <th>SpireNet v2.1 (External SOTA)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><span class="lang-zh">网络拓扑</span><span class="lang-en">Policy Topology</span></strong></td>
+            <td><span class="lang-zh"><strong>双独立网（C + P）</strong>，各自 6L×256 Entity Transformer</span><span class="lang-en"><strong>Dual Independent (C + P)</strong>, each 6L×256 Entity Transformer</span></td>
+            <td><span class="lang-zh">单网共享全部局内/局外决策</span><span class="lang-en">Single unified network for combat + macro</span></td>
+            <td><span class="lang-zh">单网 8L×384 Entity Transformer + FiLM/AdaLN</span><span class="lang-en">Unified 8L×384 Entity Transformer + FiLM/AdaLN</span></td>
+          </tr>
+          <tr>
+            <td><strong><span class="lang-zh">已有遗物 &amp; 牌组表征</span><span class="lang-en">Relic &amp; Deck Encoding</span></strong></td>
+            <td><span class="lang-zh">Format-29，<code>macro_attend=False</code>：已持有遗物与牌组经 <code>bind_pool</code> 压缩进 5 个均值池化槽（仅候选遗物/牌为独立 token）</span><span class="lang-en">Format-29, <code>macro_attend=False</code>: owned relics &amp; deck mean-pooled into 5 <code>bind_pool</code> slots (only offered items are separate tokens)</span></td>
+            <td><span class="lang-zh">相同 Format-29 与 <code>bind_pool</code> 槽</span><span class="lang-en">Same Format-29 &amp; <code>bind_pool</code> slots</span></td>
+            <td><span class="lang-zh"><strong>全遗物独立 token + <code>RelicMech</code></strong>（316 件遗物离散计数器阈值）；牌组按身份合并带 <code>COUNT</code> 独立 token</span><span class="lang-en"><strong>Every relic as a separate token + <code>RelicMech</code></strong> (discrete counter thresholds); merged deck tokens with <code>COUNT</code></span></td>
+          </tr>
+          <tr>
+            <td><strong><span class="lang-zh">解耦探索与退火</span><span class="lang-en">Targeted Exploration</span></strong></td>
+            <td><span class="lang-zh"><strong>仅对 P</strong> 开启闭环赔率探索地板（6%）+ P 温度退火（1.0→0.9→0.8）+ Decoupled PPO（C 完全不受干扰）</span><span class="lang-en"><strong>P-only</strong> closed-loop odds-space exploration floor (6%) + P temperature anneal (1.0→0.9→0.8) + Decoupled PPO (C untouched)</span></td>
+            <td><span class="lang-zh">全局熵正则 + 强制探索</span><span class="lang-en">Global entropy bonus + forced exploration</span></td>
+            <td><span class="lang-zh">大主干联合辅助头（<code>pwin_logit</code> / <code>floors</code> / <code>hp</code>）</span><span class="lang-en">Joint auxiliary heads (<code>pwin_logit</code>, <code>floors</code>, <code>hp</code>)</span></td>
+          </tr>
+          <tr>
+            <td><strong><span class="lang-zh">铁甲 A10 基准表现</span><span class="lang-en">Ironclad A10 Benchmark</span></strong></td>
+            <td><strong>87.00% Peak / ~85.9% Steady</strong> (Act 3 Cond. 93.6%, Act 1 ~95.7%)</td>
+            <td>~78–80% (1.37B decs reference budget)</td>
+            <td>87.6%–92.5% (Act 1 Clear 97.6%)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: COUNTERFACTUAL ANATOMY -->
+  <section class="card" id="anatomy">
+    <span class="sec-eyebrow" data-i18n="s3_eye">SECTION 03 · COUNTERFACTUAL FAILURE ANATOMY</span>
+    <h2 data-i18n="s3_title">先解剖、再动刀：v9732 全量零误差回放与 2,576 场反事实重滚</h2>
+    <p data-i18n="s3_desc">在 79.55% 平台期对 Act 3 与 Act 1 败局做零误差复现与反事实重滚。</p>
+
+    <img class="figure-svg" src="assets/fig2_act_deaths_and_rerolls.svg" alt="Act 3 Deaths and Counterfactual Rerolls" />
+
+    <div class="grid-2" style="margin-top:18px;">
+      <div class="subcard rust">
+        <h4><span class="lang-zh">解剖 A · Act 3 双 Boss（435/435 零误差 + 960 场重滚）</span><span class="lang-en">Anatomy A · Act 3 Double-Boss (435/435 Exact + 960 Rerolls)</span></h4>
+        <div class="lang-zh">
+          <ul>
+            <li><strong>证伪“C 乱交药水”</strong>：胜局 Boss 1 仅喝 <code>0.32</code> 瓶（喝光率 <code>1.0%</code>），硬留 <code>2.74</code> 瓶进 Boss 2 后喝 <code>2.17</code> 瓶（使用率 <code>92.3%</code>）。</li>
+            <li><strong>真实死因是 Boss 1 重伤损耗</strong>：67.0% 的 Boss 2 败局在 Boss 1 掉 <strong>40+ HP</strong>（中位 49 HP vs 胜局 20 HP），拖着 <strong>39.4 HP (43.0%)</strong> 跛脚进 Boss 2。</li>
+            <li><strong>反事实拆解</strong>：Boss 2 残局重滚 Greedy 仅 <strong>45.0%</strong>（27.5% 必死），但从 Boss 1 进场连打升至 <strong>56.9%</strong>（仅 <strong>12.5%</strong> 硬死局）——Boss 1 耗损直接扣掉 <strong>-11.9 pp</strong>。</li>
+            <li><strong>价值头与代码裂隙</strong>：双 Boss 间 <code>V_P(MAP)</code> AUC = <code>0.9439</code> 弱于 <code>V_C(B2 T1)</code> 的 <code>0.9647</code>（+2.08 pp）；且 <code>Mode.RUN</code> 仍用 <code>fight_cuts</code> 截断并立刻发 Boss 1 <code>+1.5</code>，与 <code>Mode.COMBAT</code> 70% 连打练习冲突。</li>
+          </ul>
+        </div>
+        <div class="lang-en">
+          <ul>
+            <li><strong>Refuted "C wastes potions"</strong>: On wins, C drinks only <code>0.32</code> potions in Boss 1 (<code>1.0%</code> drain-all), saving <code>2.74</code> for Boss 2 where it spends <code>2.17</code> (<code>92.3%</code> usage).</li>
+            <li><strong>Root cause is Boss 1 attrition</strong>: 67.0% of Boss 2 losses took <strong>40+ HP</strong> in Boss 1 (median 49 vs 20 HP on wins), entering Boss 2 limping at <strong>39.4 HP (43.0%)</strong>.</li>
+            <li><strong>Counterfactual split</strong>: Rerolls from Boss 2 entry win <strong>45.0%</strong> (27.5% 0/8 doomed), whereas chaining from Boss 1 entry wins <strong>56.9%</strong> (only <strong>12.5%</strong> doomed)—Boss 1 attrition costs <strong>-11.9 pp</strong>.</li>
+            <li><strong>Code gap found</strong>: Between bosses, <code>V_P(MAP)</code> (AUC <code>0.9439</code>) is duller than <code>V_C</code> (<code>0.9647</code>), yet <code>Mode.RUN</code> severed C's GAE via <code>fight_cuts</code> and paid immediate <code>+1.5</code> on Boss 1.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subcard green">
+        <h4><span class="lang-zh">解剖 B · Act 1 101 场败局（304/304 零误差 + 1,616 场重滚）</span><span class="lang-en">Anatomy B · Act 1 101 Losses (304/304 Exact + 1,616 Rerolls)</span></h4>
+        <div class="lang-zh">
+          <ul>
+            <li><strong>震撼反转——几乎零死局</strong>：37 场精英败局重滚 Greedy 胜率 <strong>76.0%</strong>（仅 1/37 必死，Sampled C 下 <strong>0/37 死局</strong>！）；64 场 Boss 败局重滚 <strong>76.4%</strong>（仅 2/64 必死）。</li>
+            <li><strong>精英败局主因</strong>：进场仅 <code>45.7 HP (55.7%)</code>（比存活低 15.2 HP），且 <strong>73.0% (27/37)</strong> 到战前已只剩单行道 <code>['Elite']</code>（上游贪 3–4 精英锁死退路），仅 27.0% 临门有安全岔路。</li>
+            <li><strong>训练份额严重失衡</strong>：当时 <code>train_config.json</code> 给 Act 1 精英的总训练步数仅占 <strong>2%</strong>。</li>
+            <li><strong>Boss 败局主因</strong>：进场血量正常（59.3 vs 60.6），但前半幕多休少锻（休 1.72 vs 1.07、锻 1.73 vs 2.18）、少拿牌、提前耗光药水，把 Boss 战拖慢 <strong>1.8 回合</strong>（10.3 vs 8.5）。</li>
+          </ul>
+        </div>
+        <div class="lang-en">
+          <ul>
+            <li><strong>Major reversal—virtually zero doomed decks</strong>: 8× rerolls win <strong>76.0%</strong> on Act 1 Elite losses (<strong>0/37 doomed</strong> under Sampled C!) and <strong>76.4%</strong> on Act 1 Boss losses (only 2/64 doomed).</li>
+            <li><strong>Elite loss mechanism</strong>: Entered at <code>45.7 HP (55.7%)</code> (−15.2 HP vs survivors), and <strong>73.0% (27/37)</strong> were already locked into a single <code>['Elite']</code> path from earlier 3–4 elite map greed; 27.0% ignored a safe detour.</li>
+            <li><strong>Practice starvation</strong>: Act 1 Elites received only <strong>2%</strong> of total training steps prior to Step C.</li>
+            <li><strong>Boss loss mechanism</strong>: Normal entry HP (59.3 vs 60.6), but mid-Act attrition forced more Rests (1.72 vs 1.07), fewer Smiths (1.73 vs 2.18), fewer picks, and empty potions, stretching fights by <strong>+1.8 turns</strong> (10.3 vs 8.5).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: RECIPE -->
+  <section class="card" id="recipe">
+    <span class="sec-eyebrow" data-i18n="s4_eye">SECTION 04 · THE COMPLETE TRAINING RECIPE (STEP A → D)</span>
+    <h2 data-i18n="s4_title">核心训练配方：驱动 +6.85 pp 突破的五项关键机制</h2>
+    <p data-i18n="s4_desc">所有配方均以可复现 JSON 归档，支持热续训零价值跳变。</p>
+
+    <div class="recipe-step">
+      <div class="recipe-head">
+        <strong>1. <span class="lang-zh">Act 3 双 Boss 信用穿透 + 总回报守恒线性转移</span><span class="lang-en">Act 3 Double-Boss GAE Chain + Conserved Return Transfer</span></strong>
+        <span class="badge good">Step C · bprl/returns.py &amp; actor.py</span>
+      </div>
+      <div class="lang-zh">
+        <p>在 <code>Mode.RUN</code> 中关闭 <code>act3_chain_cut</code>（精确豁免 <code>act==2 &amp; won&gt;=1 &amp; left&gt;=1</code>），让 Boss 1 里的掉血与用药代价直接穿透到 Boss 2 胜负；同时在 <code>v10862 → v13000</code> 线性将 Boss 1 即时奖 <code>+1.5</code> 转移给通关奖（按单局 <code>t.version</code> 锁定同一比例）：<code>爬层 0.98 + Act1 0.1 + Act2 0.5 + B1 (1.5→0.0) + B2+Win (4.0→5.5) = 7.08 恒守恒</code>（处于 HL-Gauss <code>[-2.5, 8.0]</code> 内，零热续训价值偏移）。实测 Act 3 Boss 1 死亡从 <code>46.5 → 22.3</code>（最低 <code>16</code>），Boss 2 从 <code>193 → 108</code>（最低 <code>93</code>）！</p>
+      </div>
+      <div class="lang-en">
+        <p>Set <code>act3_chain_cut=False</code> in <code>Mode.RUN</code> (exempting only <code>act==2 &amp; won&gt;=1 &amp; left&gt;=1</code>) so Boss 1 HP/potion costs propagate directly to Boss 2 outcomes. Simultaneously ramp Boss 1's <code>+1.5</code> milestone linearly onto victory over <code>v10862 → v13000</code> (reading shift at each run's own <code>t.version</code>), keeping completed-run return strictly conserved at <code>7.08</code> inside HL-Gauss <code>[-2.5, 8.0]</code>. Result: Act 3 Boss 1 deaths halved (<code>46.5 → 22.3</code>, low <code>16</code>) and Boss 2 dropped from <code>193 → 108</code> (low <code>93</code>).</p>
+      </div>
+    </div>
+
+    <div class="recipe-step rust">
+      <div class="recipe-head">
+        <strong>2. <span class="lang-zh">闭环赔率空间探索地板（修复几何均值塌缩）+ Decoupled PPO</span><span class="lang-en">Closed-Loop Odds-Space Exploration Floor + Decoupled PPO</span></strong>
+        <span class="badge warn">Step C · bprl/card_explore.py &amp; learner.py</span>
+      </div>
+      <div class="lang-zh">
+        <p>对冷门追踪卡仅在行为策略 <code>μ</code> 上加对数赔率提升，目标策略 <code>π</code> 不受污染并经 Decoupled PPO 校正（<code>w = clip(π/μ, max=2.0)</code>）。关键数学修正：朴素 <code>target / observed</code> 因 <code>observed</code> 已被自身加成抬高会停在 <code>√(target × p_nat)</code>（0.15% 目标 6% 只停在 0.95%）；改为同步维护施加过的 <code>log factor</code> 滑动均值并在赔率空间除回滞后（<code>cap=100</code>, <code>window=1,000</code>），闭环验证准确收敛至 6% ±10%。</p>
+      </div>
+      <div class="lang-en">
+        <p>Applies additive log-odds boosts to tracked under-picked cards on behaviour policy <code>μ</code> only, keeping target <code>π</code> unbiased via Decoupled PPO (<code>w = clip(π/μ, max=2.0)</code>). Key fix: naive <code>target / observed</code> settles at the geometric mean <code>√(target × p_nat)</code> (0.95% instead of 6%); dividing out a matched EMA of applied log-factors in odds space (<code>cap=100</code>, <code>window=1,000</code>) drives realised pick rate cleanly onto target.</p>
+      </div>
+    </div>
+
+    <div class="recipe-step green">
+      <div class="recipe-head">
+        <strong>3. <span class="lang-zh">P 侧两段温和降温（1.0 → 0.9 → 0.8），消除骨干卡稀释</span><span class="lang-en">Two-Stage P-Only Temperature Annealing (1.0 → 0.9 → 0.8)</span></strong>
+        <span class="badge good">Step C &amp; D · cluster6-stepC/D.json</span>
+      </div>
+      <div class="lang-zh">
+        <p>早期 2×2 拆解测出 P 采样噪声单侧扣 <code>-9.5 pp</code>（近 C 的两倍），后续 EMA Greedy 对照更实证训练采样把前十骨干卡平均稀释 <code>-5.28 pp</code>（单卡高达 <code>-12 pp</code>）。Step C 将 P 温度平滑退火至 <code>0.9</code>（<code>v10862→v12500</code>），Step D 续降至 <code>0.8</code>（<code>v15700→v17200</code>），全程保持 C 温度 <code>1.0</code> 与 <code>p.entropy_coef=0.05</code> 稳定。</p>
+      </div>
+      <div class="lang-en">
+        <p>A 2×2 ablation showed P sampling noise alone cost <code>-9.5 pp</code> (nearly 2× C), and EMA Greedy card comparisons proved noisy drafts diluted top-10 core cards by <code>-5.28 pp</code> (up to <code>-12 pp</code> individually). Step C annealed P temperature <code>1.0 → 0.9</code> and Step D continued <code>0.9 → 0.8</code> while keeping C at <code>1.0</code> and <code>p.entropy_coef=0.05</code> untouched.</p>
+      </div>
+    </div>
+
+    <div class="recipe-step">
+      <div class="recipe-head">
+        <strong>4. <span class="lang-zh">败局驱动的离线练习重配（保留 12% 随机构筑防退化）</span><span class="lang-en">Loss-Proportional Practice Budget (Preserving 12% Mix Decks)</span></strong>
+        <span class="badge">Step C · diagnostics/allocate_practice.py</span>
+      </div>
+      <div class="lang-zh">
+        <p>按 BPMON1 败局占比结合 10% 下限与 50% 平滑重算练习权重（刻意不做自动闭环以防饿死振荡），修正 <code>curriculum.sample()</code> 截断语义后保持 <code>mix_fraction=12%</code> 不被挤占：<code>boss_act_probs = [0.265, 0.239, 0.496]</code>、<code>act_fractions = [0.120, 0.117, 0.093]</code>、<code>act_elite_shares = [0.663, 0.768, 0.606]</code>。</p>
+      </div>
+      <div class="lang-en">
+        <p>Recomputes combat practice weights at restart boundaries from BPMON1 loss shares with a 10% stage floor and 50% blend (deliberately open-loop to prevent starvation oscillation), respecting <code>curriculum.sample()</code> truncation to preserve <code>mix_fraction=12%</code>: <code>boss_act_probs=[0.265, 0.239, 0.496]</code>, <code>act_fractions=[0.120, 0.117, 0.093]</code>, <code>act_elite_shares=[0.663, 0.768, 0.606]</code>.</p>
+      </div>
+    </div>
+
+    <div class="recipe-step amber">
+      <div class="recipe-head">
+        <strong>5. <span class="lang-zh">Step D 消耗套牌包 + EMA Greedy Holdout 对照法</span><span class="lang-en">Step D Exhaust Deck Packs &amp; EMA-Greedy Holdout Protocol</span></strong>
+        <span class="badge warn">Step D · bprl/card_lab.py &amp; card_lab_cards.json</span>
+      </div>
+      <div class="lang-zh">
+        <p>单张强塞无法跨越消耗引擎的协同冷启动（且在 Act 1 开局净亏 <code>-1.8 pp</code>）；Step D 退役 10 张已证伪/毕业卡，并在 <code>pack_share=0.5</code> 的 lab 局改为从 13 张消耗清单均匀抽取 <code>pack_size=3</code> 张打包注入（仅 Act 1/2），以永不注入的 <code>NOT_YET</code> 作为 <strong>EMA Greedy 侧 holdout 对照</strong>（避免训练侧降温混淆）来区分“学会机制”与“记住赠品”。</p>
+      </div>
+      <div class="lang-en">
+        <p>Single-card injection failed to break the synergy cold start for pure exhaust engines (and cost <code>-1.8 pp</code> in Act 1). Step D retires 10 proven-negative/graduated cards and injects uniform 3-card packs (<code>pack_share=0.5</code>, Acts 1–2) from the 13-card exhaust list, using never-injected <code>NOT_YET</code> as an <strong>EMA-Greedy holdout control</strong> (immune to training temperature shifts) to distinguish true archetype learning from gift memorization.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: CARD EXPLORER -->
+  <section class="card" id="cards">
+    <span class="sec-eyebrow" data-i18n="s5_eye">SECTION 05 · EMA GREEDY CARD INTELLIGENCE EXPLORER</span>
+    <h2 data-i18n="s5_title">透视 87% 铁甲的大脑：在线评测内联 EMA Greedy 单卡统计</h2>
+    <p data-i18n="s5_desc">将训练 Prob% 与真实 EMA Greedy Pick% 逐卡对齐。</p>
+
+    <div class="tab-bar" id="snap-tabs">
+      <button type="button" class="tab-btn active" data-snap="peak" id="btn-snap-peak">峰值快照 v14411 (87.0%)</button>
+      <button type="button" class="tab-btn" data-snap="latest" id="btn-snap-latest">最新快照 v15867 (85.85%)</button>
+    </div>
+    <p id="card-snap-meta" style="font-size:13px;color:var(--muted);margin-top:-6px;"></p>
+
+    <div class="tab-bar" id="card-filter-tabs">
+      <button type="button" class="tab-btn active" data-filter="all" data-i18n="f_all">全部 80 卡</button>
+      <button type="button" class="tab-btn" data-filter="core" data-i18n="f_core">核心大核 (≥50%)</button>
+      <button type="button" class="tab-btn" data-filter="a1" data-i18n="f_a1">一幕即战力 (A1≫A3)</button>
+      <button type="button" class="tab-btn" data-filter="scale" data-i18n="f_scale">二三幕引擎 (A3≫A1)</button>
+      <button type="button" class="tab-btn" data-filter="dilute" data-i18n="f_dilute">训练被稀释 (G≫T)</button>
+      <button type="button" class="tab-btn" data-filter="phantom" data-i18n="f_phantom">采样幻象 (T≫G)</button>
+      <button type="button" class="tab-btn" data-filter="watch" data-i18n="f_watch">Step C/D 追踪池</button>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="card-search" class="search-input" data-i18n-ph="search_ph" placeholder="搜索卡牌英文或中文名..." />
+      <select id="rarity-select" class="select-input">
+        <option value="ALL">All Rarities</option>
+        <option value="Rare">Rare</option>
+        <option value="Uncommon">Uncommon</option>
+        <option value="Common">Common</option>
+      </select>
+      <span class="badge" id="cards-count">80 / 80</span>
+    </div>
+
+    <div class="table-wrap" style="max-height:460px;overflow-y:auto;">
+      <table id="cards-table">
+        <thead>
+          <tr>
+            <th class="sortable" data-sort="key" data-i18n="th_card">卡牌</th>
+            <th class="sortable" data-sort="rarity" data-i18n="th_rar">稀有度</th>
+            <th class="num sortable" data-sort="g_pr" data-i18n="th_gpick">Greedy 选取%</th>
+            <th class="num sortable" data-sort="a1_a3" data-i18n="th_acts">A1 / A2 / A3%</th>
+            <th class="num sortable" data-sort="g_hr" data-i18n="th_ghold">持有率%</th>
+            <th class="num sortable" data-sort="g_hwr" data-i18n="th_ghwr">持有胜率</th>
+            <th class="num sortable" data-sort="t_nat" data-i18n="th_tnat">训练 Prob%</th>
+            <th class="num sortable" data-sort="gap" data-i18n="th_gap">G − T 差值</th>
+            <th class="num sortable" data-sort="dadv" data-i18n="th_dadv">MC dAdv</th>
+          </tr>
+        </thead>
+        <tbody id="cards-body"></tbody>
+      </table>
+    </div>
+
+    <div class="callout teal" style="margin-top:18px;">
+      <div class="lang-zh">
+        <strong>案例解剖 · 为什么神卡 <code>OFFERING</code>（祭品）的 Greedy 选取率是 86.7% 而非 100%？</strong><br/>
+        逐场解剖 <code>v13878</code> 全部 611 次出现与 81 次未选：<strong>普通三选一里选取率高达 98.9%（92/93），且 0 次跳过</strong>；81 次未选里足足 <strong>80 次（98.8%）发生在全金卡 Boss 奖励槽</strong>，同框撞上 <code>DEMON_FORM</code>（22次）、<code>STOKE</code>（22次）、<code>DOMINATE</code>（8次）、<code>AGGRESSION</code>（7次）、<code>PYRE</code>（7次）、<code>BARRICADE</code>（5次）等顶级大核——而且放弃 <code>OFFERING</code> 改选同框大核的对局通关率高达 <strong>95.06%（77/81）</strong>！
+      </div>
+      <div class="lang-en">
+        <strong>Case Study · Why isn't <code>OFFERING</code> picked 100% of the time in EMA Greedy (86.7%)?</strong><br/>
+        Dissecting all 611 offers and 81 passes on <code>v13878</code>: on normal non-boss slates it is picked <strong>98.9% (92/93) with 0 skips</strong>. Exactly <strong>80 of 81 passes (98.8%) occurred on All-Rare Boss reward slates</strong> competing directly against <code>DEMON_FORM</code> (22), <code>STOKE</code> (22), <code>DOMINATE</code> (8), <code>AGGRESSION</code> (7), <code>PYRE</code> (7), and <code>BARRICADE</code> (5)—and those 81 runs achieved a <strong>95.06% (77/81) win rate</strong>!
+      </div>
+    </div>
+
+    <h3 data-i18n="timeline_title">EMA Greedy 选取率跨快照演变（v13878 → 最新）</h3>
+    <div class="table-wrap">
+      <table id="greedy-timeline-table"></table>
+    </div>
+  </section>
+
+  <!-- SECTION 6: INFRASTRUCTURE -->
+  <section class="card" id="infra">
+    <span class="sec-eyebrow" data-i18n="s6_eye">SECTION 06 · SYSTEMS &amp; 6×4090D INFRASTRUCTURE</span>
+    <h2 data-i18n="s6_title">系统工程：从 3,710 到 5,328 dec/s 的六卡极致压榨</h2>
+    <p data-i18n="s6_desc">在确定性 GPU 全状态逐位一致验收下实现 +43.6% 吞吐提升。</p>
+
+    <img class="figure-svg" src="assets/fig4_infra_and_greedy_cards.svg" alt="Throughput Scaling and Act-Sensitive Drafting" />
+
+    <div class="grid-3" style="margin-top:18px;">
+      <div class="subcard">
+        <h4><span class="lang-zh">1. Actor 编码复用 + 混合 CPU8</span><span class="lang-en">1. Actor Reuse + Hybrid CPU8</span></h4>
+        <div class="lang-zh"><p>引入编码器输出复用、预计算索引、合并回传与 <code>transfer_overlap</code>，再追加 8 个 NUMA 绑核 CPU Actor 协同 30 个 GPU Actor（正反序实测 <strong>+6.66%</strong>，推至 5,105–5,289 dec/s）。</p></div>
+        <div class="lang-en"><p>Combined actor encoder reuse, precomputed indices, deferred outputs, and <code>transfer_overlap</code> with 8 NUMA-pinned CPU actors alongside 30 GPU actors (<strong>+6.66%</strong> paired gain).</p></div>
+      </div>
+      <div class="subcard teal">
+        <h4><span class="lang-zh">2. 规范特征缓存消除 GPU 气泡</span><span class="lang-en">2. Canonical Feature Cache Fix</span></h4>
+        <div class="lang-zh"><p>Step D 出现 22–23% GPU 空转气泡与 20.3% 队列等待；通过异步探针定位到 Learner 重复 collate（58 次/轮），规范化特征缓存字段顺序后通过<strong>完整确定性 GPU/EMA/优化器/RNG 逐位一致门禁</strong>，实测 100 轮稳态 <strong>5,328 dec/s（+22.4%）</strong>、队列等待压至 <strong>0.80%</strong>、GPU 1–5 利用率 <strong>94–96%</strong>。</p></div>
+        <div class="lang-en"><p>Diagnosed 22–23% GPU 1–5 bubbles &amp; 20.3% queue wait to repeated Learner collation; canonicalized feature-cache packing to pass strict deterministic GPU/EMA/optimizer/RNG equality, hitting <strong>5,328 dec/s (+22.4%)</strong> with <strong>0.80%</strong> queue wait and <strong>94–96%</strong> GPU utilization across 100 steady updates.</p></div>
+      </div>
+      <div class="subcard green">
+        <h4><span class="lang-zh">3. 零开销内联 Greedy 卡牌遥测</span><span class="lang-en">3. Inline Greedy Card Telemetry</span></h4>
+        <div class="lang-zh"><p>在正常 2,000 种子 BPMON1 评测内直接挂钩观测记录全部选牌与持有胜负（零额外前向推理，全量 2,000 局仅增 13s CPU 计数，与原评测逐局零偏差），并建立跨主机 Rule 5 配置兼容收据闸门。</p></div>
+        <div class="lang-en"><p>Hooked directly into official 2,000-seed BPMON1 evaluation with zero extra inference passes (13s CPU bookkeeping total, 100% seed-for-seed match), paired with cross-host Rule-5 config compatibility receipts.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: NEGATIVE RESULTS & FRONTIERS -->
+  <section class="card" id="frontiers">
+    <span class="sec-eyebrow" data-i18n="s7_eye">SECTION 07 · HONEST NEGATIVE RESULTS &amp; OPEN FRONTIERS</span>
+    <h2 data-i18n="s7_title">诚实记录：踩过的坑、负结果、自我更正与下一个天花板</h2>
+    <p data-i18n="s7_desc">同样重要地记录了被实证推翻的直觉与尚未攻克的边界。</p>
+
+    <div class="grid-2">
+      <div class="subcard">
+        <h4><span class="lang-zh">实证负结果与关键纠偏</span><span class="lang-en">Negative Results &amp; Key Corrections</span></h4>
+        <div class="lang-zh">
+          <ul>
+            <li><strong>Act 1 单卡强塞净亏 -1.8 pp</strong>：一幕开局塞纯后期引擎牌会破坏前期节奏（验证了策略本身 <code>A1 1% → A3 69%</code> 的分幕纪律）。</li>
+            <li><strong>早期 MC <code>dAdv</code> 不可用于冷门卡排序</strong>：0.2% 选率下 58 次抓取的标准误达 <code>±0.27</code>，必须先靠探索地板买够数千样本再按 $z$ 值裁决。</li>
+            <li><strong>Muon 正交化下的梯度裁剪无效假设</strong>：<code>p.clip_fraction=0.98</code> 是梯度范数裁剪而非 PPO 截断，且 Muon 正交化使放宽梯度上限对主体步长零影响（Adam 侧仅 ~17%），因而 Step D 及时撤回梯度放宽、改用 P 降温。</li>
+            <li><strong>多处工程陷阱与修复</strong>：跨主机孤立评测器漏同步新 <code>RunConfig</code> 字段（建立 Rule 5 收据闸门）；<code>allocate_practice.py</code> 双重乘 <code>rest</code> 险些归零 <code>mix_fraction=12%</code>；单进程原生引擎内存异常增长（已定位并靠 <code>VecEnv</code> 重生恢复）。</li>
+          </ul>
+        </div>
+        <div class="lang-en">
+          <ul>
+            <li><strong>Act 1 single-card injection costs −1.8 pp</strong>: Forcing late-game engine cards at Act 1 opening breaks frontload survival (matching the policy's own <code>A1 1% → A3 69%</code> discipline).</li>
+            <li><strong>Low-N Monte-Carlo <code>dAdv</code> cannot rank rare cards</strong>: At 0.2% pick rate (58 picks), SE is <code>±0.27</code>; reliable ranking requires thousands of picks bought via the exploration floor.</li>
+            <li><strong>Muon grad-cap invariance</strong>: <code>p.clip_fraction=0.98</code> measures grad-norm clipping (not PPO ratio clip), and Muon orthogonalization makes raising the cap a zero-op on matrix weights (~17% on Adam)—leading Step D to drop grad-cap tuning in favor of P temperature <code>0.9 → 0.8</code>.</li>
+            <li><strong>Operational catches</strong>: Isolated eval-runtime schema mismatch (solved via cross-host Rule-5 receipts), <code>allocate_practice.py</code> double-multiplying <code>rest</code> (caught before launch, preserving 12% <code>mix</code>), and native engine memory runaway recovery.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="subcard teal">
+        <h4><span class="lang-zh">迈向 90%+ 的两个硬前沿</span><span class="lang-en">Two Hard Frontiers Toward 90%+</span></h4>
+        <div class="lang-zh">
+          <ol>
+            <li><strong>全局遗物与牌组的表征天花板（<code>macro_attend=False</code>）</strong>：目前 ~20 件已持有遗物与 ~27 张牌全压进 256 维均值池化槽，导致像 <code>DARK_EMBRACE</code> 这类强依赖牌组消耗密度的条件引擎难以精准识别；且 C/P 不共享卡牌表征。对照 SpireNet（独立遗物 token + <code>RelicMech</code> 计数器阈值 + 合并牌组 token），下一步结构升级的方向已完全明确。</li>
+            <li><strong>Act 1 精英持久短板（~30–35 死/2,000）</strong>：尽管 Act 3 条件通关已冲破 <code>93.6%</code>，Act 1 精英在 Step C/D 全程仍徘徊在 ~30–35 死（对比 SpireNet 全 Act 1 仅 ~48 死）。反事实重滚已证实其 76% 可赢、73% 死于上游锁死单行道精英线——后续需结合 P 地图前瞻风险建模与更强的早期牌组表征攻克。</li>
+          </ol>
+        </div>
+        <div class="lang-en">
+          <ol>
+            <li><strong>Relic &amp; deck pooling ceiling (<code>macro_attend=False</code>)</strong>: Compressing ~20 owned relics and ~27 deck cards into 256-d mean-pooled slots limits conditional synergy recognition (e.g., <code>DARK_EMBRACE</code>), alongside unshared C/P card embeddings. Unpooling relics/deck tokens into P attention (a la SpireNet + <code>RelicMech</code>) and C→P card-embedding sharing (<code>exp/p-reads-c-cards</code>) are the clearest architectural levers beyond 87%.</li>
+            <li><strong>Persistent Act 1 Elite losses (~30–35 / 2,000)</strong>: While Act 3 conditional clear surpassed <code>93.6%</code>, Act 1 Elites stayed around ~30–35 deaths (vs SpireNet's ~48 total Act 1 deaths). Counterfactuals proved 76% are winnable and 73% stem from upstream single-path 3–4 elite lock-in—pointing to sharper lookahead map risk valuation in P.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <strong>BiPolicy-StS2</strong> · Decoupled Double-Policy RL for Slay the Spire 2 (Ironclad A10) ·
+      <a href="../README.md">README (中文)</a> ·
+      <a href="../ACKNOWLEDGMENTS.md">Acknowledgments</a> ·
+      <a href="data/bpmon1_curve.json">Data Archive</a>
+    </p>
+    <p style="font-size:12px;">Built on AlphaDefect's Format-29 interface &amp; headless host protocol (proprietary game files excluded). Data snapshot auto-hydrated from <code>docs/data/*.json</code>.</p>
+  </div>
+</footer>
+
+<script src="assets/data_bundle.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

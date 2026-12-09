@@ -1,0 +1,15 @@
+{
+  "mode": "run",
+  "character": "IRONCLAD",
+  "ascension": 10,
+  "obs_format": 29,
+  "privileged": false,
+  "future_content": false,
+  "oracle": false,
+  "route_summary": true,
+  "snapshots": true,
+  "loop_cut": true,
+  "stall_turns": 20,
+  "auto_relics": false,
+  "auto_gold": true
+}

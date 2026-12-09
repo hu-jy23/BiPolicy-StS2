@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Runs, checkpoints & local secrets (NEVER commit)
+runs/
+checkpoints/
+snapshots/
+*.pt
+*.pth
+*.bin
+*.npz
+hosts.json
+pw.txt
+.env
+*.pem
+*.key
+
+# Proprietary game binaries & assets (NEVER commit)
+*.dll
+*.pck
+*.exe
+*.so
+game-assets/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+_tmp_extract/

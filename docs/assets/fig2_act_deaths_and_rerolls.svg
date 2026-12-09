@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" width="980" height="390">
+<rect width="980" height="390" fill="#ffffff" rx="12"/>
+<rect x="0.5" y="0.5" width="979" height="389" fill="none" stroke="#dbe2e5" rx="12"/>
+<text x="56" y="28" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="750" fill="#1d2d3a">A. Act 3 Double-Boss Deaths Collapsed Under Step C</text>
+<text x="56" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#5d6e7a">Deaths per 2,000 BPMON1 seeds: Boss 1 (46.5 → 16) &amp; Boss 2 (193 → 93)</text>
+<rect x="150.5" y="62" width="335.5" height="265" fill="#ebf5f5"/>
+<line x1="150.5" y1="62" x2="150.5" y2="327" stroke="#b55436" stroke-dasharray="4,3"/>
+<text x="156.5" y="77" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" font-weight="700" fill="#b55436">Step C (act3_chain_cut=False + shift)</text>
+<line x1="56" y1="327.0" x2="486" y2="327.0" stroke="#e4eaed"/>
+<text x="48" y="331.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#5d6e7a">0</text>
+<line x1="56" y1="276.0" x2="486" y2="276.0" stroke="#e4eaed"/>
+<text x="48" y="280.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#5d6e7a">50</text>
+<line x1="56" y1="225.1" x2="486" y2="225.1" stroke="#e4eaed"/>
+<text x="48" y="229.1" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#5d6e7a">100</text>
+<line x1="56" y1="174.1" x2="486" y2="174.1" stroke="#e4eaed"/>
+<text x="48" y="178.1" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#5d6e7a">150</text>
+<line x1="56" y1="123.2" x2="486" y2="123.2" stroke="#e4eaed"/>
+<text x="48" y="127.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#5d6e7a">200</text>
+<line x1="56" y1="72.2" x2="486" y2="72.2" stroke="#e4eaed"/>
+<text x="48" y="76.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#5d6e7a">250</text>
+<polyline fill="none" stroke="#b55436" stroke-width="2.6" points="56.0,122.1 74.8,132.3 93.5,135.4 111.7,104.8 131.3,140.5 150.4,141.5 150.6,148.6 169.3,159.8 187.5,149.7 206.1,124.2 224.8,177.2 243.4,159.8 261.9,179.2 281.0,185.3 299.5,201.6 317.1,180.2 335.0,215.9 352.7,193.5 370.4,212.8 388.4,232.2 406.3,224.1 424.4,215.9 442.7,207.8 460.6,210.8 472.9,234.2 486.0,211.8"/>
+<polyline fill="none" stroke="#21737a" stroke-width="2.2" points="56.0,287.2 74.8,282.2 93.5,278.1 111.7,278.1 131.3,278.1 150.4,284.2 150.6,289.3 169.3,291.3 187.5,293.4 206.1,300.5 224.8,293.4 243.4,290.3 261.9,290.3 281.0,308.7 299.5,287.2 317.1,289.3 335.0,285.2 352.7,302.5 370.4,296.4 388.4,310.7 406.3,310.7 424.4,297.4 442.7,310.7 460.6,299.5 472.9,300.5 486.0,298.5"/>
+<polyline fill="none" stroke="#c88a2b" stroke-width="1.8" stroke-dasharray="4,3" points="56.0,284.2 74.8,289.3 93.5,289.3 111.7,290.3 131.3,294.4 150.4,287.2 150.6,287.2 169.3,288.3 187.5,289.3 206.1,297.4 224.8,299.5 243.4,301.5 261.9,292.3 281.0,293.4 299.5,291.3 317.1,290.3 335.0,290.3 352.7,288.3 370.4,295.4 388.4,284.2 406.3,282.2 424.4,291.3 442.7,290.3 460.6,294.4 472.9,299.5 486.0,299.5"/>
+<text x="92.7" y="345" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#5d6e7a">v10.0k</text>
+<text x="226.8" y="345" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#5d6e7a">v12.0k</text>
+<text x="360.9" y="345" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#5d6e7a">v14.0k</text>
+<text x="481.5" y="345" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#5d6e7a">v15.8k</text>
+<line x1="56" y1="370" x2="74" y2="370" stroke="#b55436" stroke-width="2.6"/>
+<text x="79" y="374" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d2d3a">Act 3 Boss 2</text>
+<line x1="171" y1="370" x2="189" y2="370" stroke="#21737a" stroke-width="2.2"/>
+<text x="194" y="374" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d2d3a">Act 3 Boss 1</text>
+<line x1="286" y1="370" x2="304" y2="370" stroke="#c88a2b" stroke-width="1.8" stroke-dasharray="4,3"/>
+<text x="309" y="374" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#1d2d3a">Act 1 Elite (persistent)</text>
+<text x="540" y="28" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="750" fill="#1d2d3a">B. Counterfactual Rerolls of v9732 Losses (8× Seeds)</text>
+<text x="540" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#5d6e7a">Act 1 losses are ~76% winnable; Act 3 loses -11.9pp in Boss 1</text>
+<text x="540" y="80" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1d2d3a">Act 1 Boss Losses (64×8)</text>
+<text x="950" y="80" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#267048">76.4%</text>
+<rect x="540" y="88" width="410" height="24" rx="5" fill="#edf2f4"/>
+<rect x="540" y="88" width="313.2" height="24" rx="5" fill="#267048"/>
+<text x="548" y="104" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="650" fill="#ffffff">3.1% doomed</text>
+<text x="540" y="144" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1d2d3a">Act 1 Elite Losses (37×8)</text>
+<text x="950" y="144" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#267048">76.0%</text>
+<rect x="540" y="152" width="410" height="24" rx="5" fill="#edf2f4"/>
+<rect x="540" y="152" width="311.6" height="24" rx="5" fill="#267048"/>
+<text x="548" y="168" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="650" fill="#ffffff">2.7% doomed (0% sampled)</text>
+<text x="540" y="208" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1d2d3a">Act 3 B1→B2 Chain (40×8)</text>
+<text x="950" y="208" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#21737a">56.9%</text>
+<rect x="540" y="216" width="410" height="24" rx="5" fill="#edf2f4"/>
+<rect x="540" y="216" width="233.3" height="24" rx="5" fill="#21737a"/>
+<text x="548" y="232" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="650" fill="#ffffff">12.5% doomed</text>
+<text x="540" y="272" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#1d2d3a">Act 3 B2 Entry (40×8)</text>
+<text x="950" y="272" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#b55436">45.0%</text>
+<rect x="540" y="280" width="410" height="24" rx="5" fill="#edf2f4"/>
+<rect x="540" y="280" width="184.5" height="24" rx="5" fill="#b55436"/>
+<text x="548" y="296" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="650" fill="#ffffff">27.5% doomed (-11.9pp)</text>
+</svg>

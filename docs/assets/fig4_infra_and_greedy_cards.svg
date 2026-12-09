@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 390" width="980" height="390">
+<rect width="980" height="390" fill="#ffffff" rx="12"/>
+<rect x="0.5" y="0.5" width="979" height="389" fill="none" stroke="#dbe2e5" rx="12"/>
+<text x="32" y="28" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="750" fill="#1d2d3a">A. 6× RTX 4090D Training Throughput Scaling</text>
+<text x="32" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#5d6e7a">Accepted C+P decisions/sec (3,710 → 5,328 dec/s, +43.6% end-to-end)</text>
+<text x="32" y="78" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Initial 68h Baseline (30 GPU Actors)</text>
+<text x="462" y="78" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#7d919b">3,710 dec/s (36.3s)</text>
+<rect x="32" y="85" width="430" height="20" rx="4" fill="#edf2f4"/>
+<rect x="32" y="85" width="275.1" height="20" rx="4" fill="#7d919b"/>
+<text x="32" y="136" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Actor Reuse + Indices + Overlap (T009/T011)</text>
+<text x="462" y="136" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#2d838a">4,845 dec/s (21.2s)</text>
+<rect x="32" y="143" width="430" height="20" rx="4" fill="#edf2f4"/>
+<rect x="32" y="143" width="359.2" height="20" rx="4" fill="#2d838a"/>
+<text x="32" y="194" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Hybrid 30 GPU + 8 NUMA-Pinned CPU Actors</text>
+<text x="462" y="194" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#21737a">5,105 dec/s (19.7s)</text>
+<rect x="32" y="201" width="430" height="20" rx="4" fill="#edf2f4"/>
+<rect x="32" y="201" width="378.5" height="20" rx="4" fill="#21737a"/>
+<text x="32" y="252" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Step D Backpressure Regression (pre-fix)</text>
+<text x="462" y="252" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#b55436">4,353 dec/s (24.5s)</text>
+<rect x="32" y="259" width="430" height="20" rx="4" fill="#edf2f4"/>
+<rect x="32" y="259" width="322.7" height="20" rx="4" fill="#b55436"/>
+<text x="32" y="310" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="650" fill="#1d2d3a">Canonical Feature Cache + 1ms Handoff (Final)</text>
+<text x="462" y="310" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="700" fill="#267048">5,328 dec/s (18.6s)</text>
+<rect x="32" y="317" width="430" height="20" rx="4" fill="#edf2f4"/>
+<rect x="32" y="317" width="395.0" height="20" rx="4" fill="#267048"/>
+<text x="515" y="28" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="750" fill="#1d2d3a">B. Act-Sensitive EMA Greedy Drafting (v15867)</text>
+<text x="515" y="46" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#5d6e7a">Act 1 Frontload (top) vs Act 2–3 Exhaust/Scaling Engines (bottom)</text>
+<text x="515" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1d2d3a">UNRELENTING</text>
+<rect x="633" y="69" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="633" y="69" width="83.3" height="16" rx="3" fill="#b55436" opacity="0.55"/>
+<text x="725" y="81" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A1:88%</text>
+<rect x="736" y="69" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="736" y="69" width="42.8" height="16" rx="3" fill="#b55436" opacity="0.78"/>
+<text x="828" y="81" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A2:45%</text>
+<rect x="839" y="69" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="839" y="69" width="23.8" height="16" rx="3" fill="#b55436" opacity="1.0"/>
+<text x="931" y="81" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A3:25%</text>
+<text x="515" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1d2d3a">ANGER</text>
+<rect x="633" y="111" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="633" y="111" width="57.7" height="16" rx="3" fill="#b55436" opacity="0.55"/>
+<text x="725" y="123" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A1:61%</text>
+<rect x="736" y="111" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="736" y="111" width="14.1" height="16" rx="3" fill="#b55436" opacity="0.78"/>
+<text x="828" y="123" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A2:15%</text>
+<rect x="839" y="111" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="839" y="111" width="8.8" height="16" rx="3" fill="#b55436" opacity="1.0"/>
+<text x="931" y="123" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A3:9%</text>
+<text x="515" y="164" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1d2d3a">BULLY</text>
+<rect x="633" y="153" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="633" y="153" width="67.5" height="16" rx="3" fill="#b55436" opacity="0.55"/>
+<text x="725" y="165" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A1:71%</text>
+<rect x="736" y="153" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="736" y="153" width="34.7" height="16" rx="3" fill="#b55436" opacity="0.78"/>
+<text x="828" y="165" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A2:36%</text>
+<rect x="839" y="153" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="839" y="153" width="13.7" height="16" rx="3" fill="#b55436" opacity="1.0"/>
+<text x="931" y="165" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A3:14%</text>
+<text x="515" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1d2d3a">FEEL_NO_PAIN</text>
+<rect x="633" y="195" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="633" y="195" width="28.3" height="16" rx="3" fill="#21737a" opacity="0.55"/>
+<text x="725" y="207" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A1:30%</text>
+<rect x="736" y="195" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="736" y="195" width="75.1" height="16" rx="3" fill="#21737a" opacity="0.78"/>
+<text x="828" y="207" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A2:79%</text>
+<rect x="839" y="195" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="839" y="195" width="71.6" height="16" rx="3" fill="#21737a" opacity="1.0"/>
+<text x="931" y="207" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A3:75%</text>
+<text x="515" y="248" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1d2d3a">BURNING_PACT</text>
+<rect x="633" y="237" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="633" y="237" width="2.7" height="16" rx="3" fill="#21737a" opacity="0.55"/>
+<text x="725" y="249" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A1:3%</text>
+<rect x="736" y="237" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="736" y="237" width="42.1" height="16" rx="3" fill="#21737a" opacity="0.78"/>
+<text x="828" y="249" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A2:44%</text>
+<rect x="839" y="237" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="839" y="237" width="60.0" height="16" rx="3" fill="#21737a" opacity="1.0"/>
+<text x="931" y="249" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A3:63%</text>
+<text x="515" y="290" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1d2d3a">CRUELTY</text>
+<rect x="633" y="279" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="633" y="279" width="5.2" height="16" rx="3" fill="#21737a" opacity="0.55"/>
+<text x="725" y="291" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A1:6%</text>
+<rect x="736" y="279" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="736" y="279" width="34.5" height="16" rx="3" fill="#21737a" opacity="0.78"/>
+<text x="828" y="291" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A2:36%</text>
+<rect x="839" y="279" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="839" y="279" width="56.0" height="16" rx="3" fill="#21737a" opacity="1.0"/>
+<text x="931" y="291" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A3:59%</text>
+<text x="515" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1d2d3a">BARRICADE</text>
+<rect x="633" y="321" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="633" y="321" width="12.6" height="16" rx="3" fill="#21737a" opacity="0.55"/>
+<text x="725" y="333" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A1:13%</text>
+<rect x="736" y="321" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="736" y="321" width="46.1" height="16" rx="3" fill="#21737a" opacity="0.78"/>
+<text x="828" y="333" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A2:48%</text>
+<rect x="839" y="321" width="95" height="16" rx="3" fill="#edf2f4"/>
+<rect x="839" y="321" width="63.9" height="16" rx="3" fill="#21737a" opacity="1.0"/>
+<text x="931" y="333" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#1d2d3a">A3:67%</text>
+<text x="515" y="374" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#5d6e7a">Red: Act 1 Frontload (pick early, skip late) · Teal: Act 2–3 Engines (skip Act 1, draft late)</text>
+</svg>
