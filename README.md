@@ -12,7 +12,8 @@
 [![Scale](https://img.shields.io/badge/纯自博弈规模-21.2亿次决策-334155?style=for-the-badge)](https://hu-jy23.github.io/BiPolicy-StS2/#results)
 [![License: MIT](https://img.shields.io/badge/License-MIT-475569?style=for-the-badge)](./LICENSE)
 
-**[打开在线交互式项目网页（支持中文 / EN 切换 & 80 张铁甲卡牌全透视）](https://hu-jy23.github.io/BiPolicy-StS2/)**
+**[打开在线交互式项目网页（支持中文 / EN 切换 & 80 张铁甲卡牌全透视）](https://hu-jy23.github.io/BiPolicy-StS2/)** ·
+**[完整训练主监控归档（75 次全量测试 & 全周期曲线）](https://hu-jy23.github.io/BiPolicy-StS2/monitor/)**
 
 </div>
 
